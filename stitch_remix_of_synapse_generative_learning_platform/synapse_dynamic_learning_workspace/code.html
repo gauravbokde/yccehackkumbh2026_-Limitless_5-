@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jantra.AI — Dynamic Learning Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#00050d',
+        'on-background': '#ffffff',
+        'surface': '#001026',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#001a40',
+        'on-surface-elevated': '#ffffff',
+        'on-surface-muted': '#cbd5e1',
+        'primary': '#4dabff',
+        'on-primary': '#00050d',
+        'primary-container': '#001a40',
+        'on-primary-container': '#80bfff',
+        'secondary': '#ff4d6d',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#4d0f22',
+        'on-secondary-container': '#ffb3c1',
+        'outline': '#021c45',
+        'outline-strong': '#003366',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#ff3333',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'mutation-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'mutation-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mutation-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* SYNAPSE Theme Tokens — Light (:root / html.light-mode) & Dark (.dark) */
+html.light-mode body,
+html.light-mode .bg-background {
+  background-color: #fcf5f7 !important;
+  color: #0a1931 !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-surface-elevated {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-background,
+html.light-mode .text-on-surface,
+html.light-mode .text-on-surface-elevated {
+  color: #0a1931 !important;
+}
+
+html.light-mode .text-on-surface-muted {
+  color: #4a5568 !important;
+}
+
+html.light-mode .border-outline {
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .border-outline-strong {
+  border-color: #94a3b8 !important;
+}
+
+html.light-mode .bg-primary {
+  background-color: #0047ab !important;
+}
+
+html.light-mode .text-primary {
+  color: #0047ab !important;
+}
+
+html.light-mode .border-primary {
+  border-color: #0047ab !important;
+}
+
+html.light-mode .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-primary-container {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-primary-container {
+  color: #0047ab !important;
+}
+
+html.light-mode .bg-secondary {
+  background-color: #ff4d6d !important;
+}
+
+html.light-mode .text-secondary {
+  color: #d02f4d !important;
+}
+
+html.light-mode .border-secondary {
+  border-color: #ff4d6d !important;
+}
+
+html.light-mode .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-secondary-container {
+  background-color: #ffb3c1 !important;
+}
+
+html.light-mode .text-on-secondary-container {
+  color: #0a1931 !important;
+}
+
+html.light-mode .placeholder-on-surface-muted::placeholder {
+  color: #4a5568 !important;
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="/static/jantra-perf.css?v=2">
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Workspace Top Bar -->
+    <header class="min-h-14 py-gutter-xs bg-surface border-b border-outline px-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+        <a href="../learning-dashboard/LearningDashboard.html" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change shrink-0">
+          <img src="/static/brand-logo.png" alt="jantra.AI logo" class="w-6 h-6 object-contain shrink-0" decoding="async" loading="eager">
+          <span class="font-headline text-title-md">jantra.AI</span>
+        </a>
+        <span class="hidden sm:inline text-outline-strong" aria-hidden="true">/</span>
+        <!-- Topic Switcher to demonstrate distinct generated UIs -->
+        <div class="flex items-center gap-gutter-xs bg-background p-1 rounded border border-outline max-w-full overflow-x-auto" role="tablist" aria-label="Active simulation topic">
+          <button id="tab-ohms" type="button" role="tab" aria-selected="true" onclick="switchTopic(&#39;ohms&#39;)" class="px-gutter-sm py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container border border-primary whitespace-nowrap shrink-0">
+            Ohm&#39;s Law Circuit
+          </button>
+          <button id="tab-binary" type="button" role="tab" aria-selected="false" onclick="switchTopic(&#39;binary&#39;)" class="px-gutter-sm py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface whitespace-nowrap shrink-0">
+            Binary Search Array
+          </button>
+          <button id="tab-projectile" type="button" role="tab" aria-selected="false" onclick="switchTopic(&#39;projectile&#39;)" class="px-gutter-sm py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface whitespace-nowrap shrink-0">
+            Projectile Motion
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode" class="w-8 h-8 rounded bg-surface-elevated border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../live-mutation/LiveMutationExperience.html" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface-elevated border border-outline-strong font-label text-label-sm text-secondary hover:border-secondary">
+          <span>Mutation Log</span>
+        </a>
+        <a href="../error-recovery/ErrorRecovery.html" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface-elevated border border-outline-strong font-label text-label-sm text-on-surface-muted hover:border-primary">
+          <span>Self-Heal</span>
+        </a>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm whitespace-nowrap shrink-0">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>RUNTIME READY</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- 3-Column Dynamic Learning Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <!-- LEFT COLUMN: AI Explanation Panel -->
+      <aside class="lg:col-span-3 bg-surface border-b lg:border-b-0 lg:border-r border-outline p-gutter-md flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Panel Header & Depth Switcher -->
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-9 h-9 rounded-full bg-primary-container border border-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">psychology</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface truncate">AI Explanation Panel</p>
+                <p class="font-mono text-mono-sm text-secondary truncate">Adaptive Breakdown</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation Depth Toggle -->
+          <div class="grid grid-cols-3 gap-1 bg-background p-1 rounded border border-outline" role="tablist" aria-label="Explanation depth">
+            <button id="exp-tab-intuition" type="button" role="tab" aria-selected="true" onclick="setExplanationMode(&#39;intuition&#39;)" class="px-gutter-xs py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container border border-primary">Intuition</button>
+            <button id="exp-tab-formula" type="button" role="tab" aria-selected="false" onclick="setExplanationMode(&#39;formula&#39;)" class="px-gutter-xs py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface">Formula</button>
+            <button id="exp-tab-realworld" type="button" role="tab" aria-selected="false" onclick="setExplanationMode(&#39;realworld&#39;)" class="px-gutter-xs py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface">Real-World</button>
+          </div>
+
+          <!-- Topic Title & Dynamic Explanation -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="tutor-topic-title" class="font-headline text-title-lg text-on-surface truncate">Ohm&#39;s Law &amp; Circuit Dynamics</h1>
+            <p id="tutor-explanation" class="font-body text-body-md text-on-surface-muted text-balance">
+              Current (<span class="font-mono text-on-surface">I</span>) flows in proportion to Voltage (<span class="font-mono text-on-surface">V</span>) and inversely to Resistance (<span class="font-mono text-on-surface">R</span>): <span class="font-mono text-primary">I = V / R</span>.
+            </p>
+          </div>
+
+          <!-- Key Equation & Misconception Card -->
+          <div class="bg-background border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-secondary">Key Relationship</span>
+              <span id="exp-formula-chip" class="font-mono text-mono-sm text-primary bg-primary-container px-gutter-xs py-0.5 rounded">I = V / R</span>
+            </div>
+            <p id="exp-misconception" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Watch out: Resistance does not change when you adjust Voltage—it is a fixed property of the resistor.
+            </p>
+          </div>
+
+          <!-- Step-by-step Learning Instructions -->
+          <div class="bg-background border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-sm text-on-surface">Guided Steps</p>
+            <ol id="tutor-steps" class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-muted list-decimal list-inside">
+              <li>Increase Voltage to <span class="font-mono text-on-surface">12V</span> and watch current rise.</li>
+              <li>Double Resistance to <span class="font-mono text-on-surface">20Ω</span> to halve current.</li>
+              <li>Inspect the live V-I slope update on the chart.</li>
+            </ol>
+          </div>
+
+          <!-- Tutor Action Buttons -->
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="triggerTutorAction(&#39;simpler&#39;)" class="bg-surface-elevated border border-outline-strong text-on-surface px-gutter-sm py-gutter-xs rounded font-label text-label-sm hover:border-primary transition-colors duration-state-change">Explain Simpler</button>
+            <button type="button" onclick="triggerTutorAction(&#39;hint&#39;)" class="bg-surface-elevated border border-outline-strong text-on-surface px-gutter-sm py-gutter-xs rounded font-label text-label-sm hover:border-secondary transition-colors duration-state-change">Give Me a Hint</button>
+            <button type="button" onclick="triggerTutorAction(&#39;challenge&#39;)" class="bg-primary-container border border-primary text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Challenge Me</button>
+          </div>
+
+          <!-- Live AI Feedback -->
+          <div class="bg-surface-elevated border border-outline-strong rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-sm text-secondary">Live AI Feedback</span>
+            </div>
+            <p id="tutor-feedback" class="font-body text-body-md text-on-surface text-pretty">
+              At <span class="font-mono">9.0V</span> and <span class="font-mono">10Ω</span>, current is <span class="font-mono text-primary">0.90 A</span>. Try lowering resistance below <span class="font-mono">5Ω</span> to see thermal power spike!
+            </p>
+          </div>
+        </div>
+
+        <!-- Ask Follow-up Question -->
+        <form class="flex items-center gap-gutter-xs pt-gutter-sm border-t border-outline" onsubmit="askFollowup(event)">
+          <input id="followup-input" type="text" placeholder="Ask a follow-up question..." aria-label="Ask a follow-up question" class="flex-1 bg-background text-on-surface placeholder-on-surface-muted border border-outline-strong rounded px-gutter-sm py-gutter-xs font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" aria-label="Send question" class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </aside>
+
+      <!-- CENTER COLUMN: Generated Interactive Canvas (Sandboxed Simulation Container) -->
+      <section id="workspace-center" class="lg:col-span-6 p-gutter-md flex flex-col gap-gutter-md bg-background">
+        <!-- Sandbox Frame Header -->
+        <div class="bg-surface border border-outline-strong rounded-lg flex flex-col flex-1 overflow-hidden">
+          <div class="bg-surface-elevated border-b border-outline px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-primary text-body-lg shrink-0" aria-hidden="true">deployed_code</span>
+              <span id="sandbox-uri" class="font-mono text-mono-sm text-on-surface truncate">sandbox://ohms-law-circuit.html</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" onclick="resetSim()" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface border border-outline-strong font-label text-label-sm text-on-surface hover:border-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+                <span>Reset</span>
+              </button>
+              <button type="button" onclick="replaySim()" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface border border-outline-strong font-label text-label-sm text-on-surface hover:border-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+                <span>Replay</span>
+              </button>
+              <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" aria-label="Fullscreen mode" class="w-7 h-7 rounded bg-surface border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">fullscreen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- VIEW A: OHM'S LAW CIRCUIT SIMULATION -->
+          <div id="sim-ohms" class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+            <!-- Mathematical Readouts -->
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Current (I = V/R)</p>
+                <p id="readout-current" class="font-mono text-headline-md text-primary tabular-nums">0.90 A</p>
+              </div>
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Power (P = V×I)</p>
+                <p id="readout-power" class="font-mono text-headline-md text-secondary tabular-nums">8.10 W</p>
+              </div>
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Circuit State</p>
+                <p id="readout-state" class="font-mono text-title-lg text-on-surface">CLOSED</p>
+              </div>
+            </div>
+
+            <!-- Visual Circuit Diagram + V-I Chart -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="bg-background border border-outline rounded-md p-gutter-md flex flex-col items-center justify-center">
+                <svg viewBox="0 0 260 170" class="w-full h-40" aria-label="Interactive DC Circuit Schematic">
+                  <rect x="35" y="30" width="190" height="110" rx="8" fill="none" stroke="#3B475B" stroke-width="2.5"></rect>
+                  <!-- Battery -->
+                  <rect x="20" y="65" width="30" height="40" fill="#101827"></rect>
+                  <line x1="25" y1="75" x2="45" y2="75" stroke="#22D3EE" stroke-width="3"></line>
+                  <line x1="30" y1="88" x2="40" y2="88" stroke="#14B8A6" stroke-width="2"></line>
+                  <text id="svg-voltage" x="10" y="122" fill="#22D3EE" font-family="Space Mono, monospace" font-size="11">9.0V</text>
+                  <!-- Resistor -->
+                  <rect x="95" y="18" width="70" height="24" rx="4" fill="#192638" stroke="#14B8A6" stroke-width="2"></rect>
+                  <text id="svg-resistor" x="112" y="34" fill="#F8FAFC" font-family="Space Mono, monospace" font-size="11">10 Ω</text>
+                  <!-- Ammeter -->
+                  <circle cx="130" cy="140" r="16" fill="#192638" stroke="#22D3EE" stroke-width="2"></circle>
+                  <text x="125" y="144" fill="#22D3EE" font-family="Space Mono, monospace" font-size="12" font-weight="bold">A</text>
+                </svg>
+              </div>
+
+              <div class="bg-background border border-outline rounded-md p-gutter-md flex flex-col justify-between">
+                <span class="font-label text-label-sm text-on-surface-muted">Live V-I Characteristic Curve</span>
+                <svg viewBox="0 0 240 130" class="w-full h-32" aria-label="Voltage vs Current Graph">
+                  <line x1="30" y1="15" x2="30" y2="110" stroke="#3B475B" stroke-width="1"></line>
+                  <line x1="30" y1="110" x2="220" y2="110" stroke="#3B475B" stroke-width="1"></line>
+                  <line id="vi-line" x1="30" y1="110" x2="200" y2="35" stroke="#14B8A6" stroke-width="2.5"></line>
+                  <circle id="vi-dot" cx="120" cy="70" r="5" fill="#22D3EE"></circle>
+                  <text x="180" y="124" fill="#94A3B8" font-family="Space Mono, monospace" font-size="10">V (Volts)</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Sliders & Controls -->
+            <div class="bg-background border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface">Voltage (V)</span>
+                    <span id="val-voltage" class="text-secondary tabular-nums">9.0 V</span>
+                  </div>
+                  <input id="slider-voltage" type="range" min="1" max="24" step="0.5" value="9" oninput="updateCircuit()" class="accent-primary w-full">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface">Resistance (R)</span>
+                    <span id="val-resistance" class="text-primary tabular-nums">10 Ω</span>
+                  </div>
+                  <input id="slider-resistance" type="range" min="2" max="50" step="1" value="10" oninput="updateCircuit()" class="accent-primary w-full">
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline">
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input id="toggle-switch" type="checkbox" checked onchange="updateCircuit()" class="rounded border-outline-strong bg-surface text-primary focus:ring-primary">
+                  <span class="font-label text-label-sm text-on-surface">Circuit Switch Closed</span>
+                </label>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="px-gutter-sm py-1 rounded bg-surface-elevated border border-outline-strong font-label text-label-sm text-on-surface hover:border-primary">Step -</button>
+                  <button type="button" class="px-gutter-sm py-1 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-secondary">Step +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW B: BINARY SEARCH ARRAY VISUALIZER (Distinct Topic UI) -->
+          <div id="sim-binary" hidden class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-muted">Target Value</p>
+                <p class="font-mono text-headline-md text-secondary tabular-nums">Target = 42</p>
+              </div>
+              <div class="text-right">
+                <p class="font-label text-label-sm text-on-surface-muted">Comparisons</p>
+                <p class="font-mono text-headline-md text-primary tabular-nums">2 / 4 max</p>
+              </div>
+            </div>
+
+            <div class="bg-background border border-outline rounded-md p-gutter-lg flex items-center justify-center gap-gutter-sm flex-wrap">
+              <div class="w-12 h-14 rounded border border-outline bg-surface flex flex-col items-center justify-center opacity-50"><span class="font-mono text-title-md">4</span><span class="font-mono text-mono-sm text-on-surface-muted">0</span></div>
+              <div class="w-12 h-14 rounded border border-outline bg-surface flex flex-col items-center justify-center opacity-50"><span class="font-mono text-title-md">11</span><span class="font-mono text-mono-sm text-on-surface-muted">1</span></div>
+              <div class="w-12 h-14 rounded border border-outline bg-surface flex flex-col items-center justify-center opacity-50"><span class="font-mono text-title-md">19</span><span class="font-mono text-mono-sm text-on-surface-muted">2</span></div>
+              <div class="w-12 h-14 rounded border border-primary bg-primary-container flex flex-col items-center justify-center"><span class="font-mono text-title-md text-on-primary-container">27</span><span class="font-mono text-mono-sm text-primary">L=3</span></div>
+              <div class="w-12 h-14 rounded border border-secondary bg-secondary-container flex flex-col items-center justify-center"><span class="font-mono text-title-md text-on-secondary-container">42</span><span class="font-mono text-mono-sm text-secondary">M=4</span></div>
+              <div class="w-12 h-14 rounded border border-primary bg-primary-container flex flex-col items-center justify-center"><span class="font-mono text-title-md text-on-primary-container">58</span><span class="font-mono text-mono-sm text-primary">H=5</span></div>
+              <div class="w-12 h-14 rounded border border-outline bg-surface flex flex-col items-center justify-center opacity-50"><span class="font-mono text-title-md">73</span><span class="font-mono text-mono-sm text-on-surface-muted">6</span></div>
+              <div class="w-12 h-14 rounded border border-outline bg-surface flex flex-col items-center justify-center opacity-50"><span class="font-mono text-title-md">91</span><span class="font-mono text-mono-sm text-on-surface-muted">7</span></div>
+            </div>
+
+            <div class="bg-background border border-outline rounded-md p-gutter-md flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface">arr[mid] == 42 → Match Found at Index 4!</span>
+              <button type="button" onclick="appendLog(&#39;BIN_STEP&#39;, &#39;Target 42 verified at index 4&#39;)" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-secondary">Next Step</button>
+            </div>
+          </div>
+
+          <!-- VIEW C: PROJECTILE MOTION SIMULATION -->
+          <div id="sim-projectile" hidden class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+            <!-- Kinematics Readouts -->
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Range (R)</p>
+                <p id="readout-range" class="font-mono text-headline-md text-primary tabular-nums">63.7 m</p>
+              </div>
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Max Height (H)</p>
+                <p id="readout-height" class="font-mono text-headline-md text-secondary tabular-nums">15.9 m</p>
+              </div>
+              <div class="bg-background border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-on-surface-muted">Flight Time (T)</p>
+                <p id="readout-time" class="font-mono text-title-lg text-on-surface tabular-nums">3.60 s</p>
+              </div>
+            </div>
+
+            <!-- Live Trajectory Arc SVG -->
+            <div class="bg-background border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-muted">Parabolic Trajectory (y vs x)</span>
+                <span id="proj-apex-label" class="font-mono text-mono-sm text-secondary">Apex: (31.9m, 15.9m)</span>
+              </div>
+              <svg viewBox="0 0 420 170" class="w-full h-44" aria-label="Projectile Motion Trajectory Curve">
+                <line x1="24" y1="145" x2="400" y2="145" stroke="#3B475B" stroke-width="1.5"></line>
+                <line x1="24" y1="15" x2="24" y2="145" stroke="#3B475B" stroke-width="1.5"></line>
+                <path id="proj-path" d="M 24 145 Q 150 20 276 145" fill="none" stroke="#14B8A6" stroke-width="2.5"></path>
+                <circle id="proj-apex-dot" cx="150" cy="82" r="4" fill="#22D3EE"></circle>
+                <circle id="proj-land-dot" cx="276" cy="145" r="5" fill="#14B8A6"></circle>
+                <text x="355" y="162" fill="#94A3B8" font-family="Space Mono, monospace" font-size="10">x (m)</text>
+              </svg>
+            </div>
+
+            <!-- Projectile Sliders -->
+            <div class="bg-background border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface">Launch Angle (θ)</span>
+                    <span id="val-angle" class="text-secondary tabular-nums">45°</span>
+                  </div>
+                  <input id="slider-angle" type="range" min="15" max="75" step="1" value="45" oninput="updateProjectile()" class="accent-primary w-full">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface">Initial Velocity (v₀)</span>
+                    <span id="val-velocity" class="text-primary tabular-nums">25 m/s</span>
+                  </div>
+                  <input id="slider-velocity" type="range" min="10" max="40" step="1" value="25" oninput="updateProjectile()" class="accent-primary w-full">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Live Intelligence Panel -->
+      <aside id="workspace-right" class="lg:col-span-3 bg-surface border-t lg:border-t-0 lg:border-l border-outline p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">Live Intelligence</h2>
+          <span class="font-mono text-mono-sm text-primary">postMessage OK</span>
+        </div>
+
+        <!-- Current Parameter Values -->
+        <div class="bg-background border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-on-surface-muted">Current Parameters</p>
+          <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm tabular-nums">
+            <span id="tel-k1" class="text-on-surface-muted">voltage:</span><span id="tel-v" class="text-secondary text-right">9.0 V</span>
+            <span id="tel-k2" class="text-on-surface-muted">resistance:</span><span id="tel-r" class="text-primary text-right">10 Ω</span>
+            <span id="tel-k3" class="text-on-surface-muted">current:</span><span id="tel-i" class="text-on-surface text-right">0.90 A</span>
+          </div>
+        </div>
+
+        <!-- AI Reasoning Summary -->
+        <div class="bg-background border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-secondary">AI Reasoning Summary</p>
+          <p id="ai-reasoning" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Student is testing linear voltage scaling. Preparing a challenge to test inverse resistance behavior.
+          </p>
+        </div>
+
+        <!-- Live Telemetry & UI Mutation Log -->
+        <div class="flex-1 flex flex-col gap-gutter-xs min-h-0">
+          <p class="font-label text-label-sm text-on-surface-muted">Telemetry &amp; Mutation Log</p>
+          <div id="telemetry-log" class="flex flex-col gap-gutter-xs font-mono text-mono-sm overflow-y-auto">
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-xs">
+              <span class="text-secondary">[14:25:01]</span> <span class="text-on-surface">PARAM_CHANGE: V=9.0</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-xs">
+              <span class="text-primary">[14:25:02]</span> <span class="text-on-surface">UI_MUTATE: +V-I_Curve</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-xs">
+              <span class="text-primary">[14:25:02]</span> <span class="text-on-surface">TUTOR_SYNC: Feedback ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Runtime & Self-Repair Status -->
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-between font-mono text-mono-sm">
+          <span class="text-on-surface-muted">Self-Repair:</span>
+          <span class="text-success">ARMED (0 faults)</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    let activeTopic = 'ohms';
+    let isFullscreen = false;
+
+    function appendLog(tag, msg) {
+      const log = document.getElementById('telemetry-log');
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const entry = document.createElement('div');
+      entry.className = 'bg-surface-elevated border border-outline rounded p-gutter-xs';
+      entry.innerHTML = `<span class="text-secondary">[${ts}]</span> <span class="text-on-surface">${tag}: ${msg}</span>`;
+      log.prepend(entry);
+      while (log.children.length > 5) log.removeChild(log.lastChild);
+    }
+
+    function updateCircuit() {
+      const v = parseFloat(document.getElementById('slider-voltage').value);
+      const r = parseFloat(document.getElementById('slider-resistance').value);
+      const closed = document.getElementById('toggle-switch').checked;
+      const i = closed ? (v / r) : 0;
+      const p = closed ? (v * i) : 0;
+
+      document.getElementById('val-voltage').textContent = v.toFixed(1) + ' V';
+      document.getElementById('val-resistance').textContent = r + ' Ω';
+      document.getElementById('svg-voltage').textContent = v.toFixed(1) + 'V';
+      document.getElementById('svg-resistor').textContent = r + ' Ω';
+      document.getElementById('readout-current').textContent = i.toFixed(2) + ' A';
+      document.getElementById('readout-power').textContent = p.toFixed(2) + ' W';
+      document.getElementById('readout-state').textContent = closed ? 'CLOSED' : 'OPEN';
+      document.getElementById('tel-v').textContent = v.toFixed(1) + ' V';
+      document.getElementById('tel-r').textContent = r + ' Ω';
+      document.getElementById('tel-i').textContent = i.toFixed(2) + ' A';
+
+      const dotX = 30 + (v / 24) * 170;
+      const dotY = Math.max(20, 110 - (i / 3) * 75);
+      document.getElementById('vi-dot').setAttribute('cx', dotX.toFixed(1));
+      document.getElementById('vi-dot').setAttribute('cy', dotY.toFixed(1));
+    }
+
+    function updateProjectile() {
+      const deg = parseFloat(document.getElementById('slider-angle').value);
+      const v0 = parseFloat(document.getElementById('slider-velocity').value);
+      const g = 9.81;
+      const rad = (deg * Math.PI) / 180;
+      const range = (v0 * v0 * Math.sin(2 * rad)) / g;
+      const maxH = (v0 * v0 * Math.pow(Math.sin(rad), 2)) / (2 * g);
+      const time = (2 * v0 * Math.sin(rad)) / g;
+
+      document.getElementById('val-angle').textContent = deg + '°';
+      document.getElementById('val-velocity').textContent = v0 + ' m/s';
+      document.getElementById('readout-range').textContent = range.toFixed(1) + ' m';
+      document.getElementById('readout-height').textContent = maxH.toFixed(1) + ' m';
+      document.getElementById('readout-time').textContent = time.toFixed(2) + ' s';
+      document.getElementById('proj-apex-label').textContent = `Apex: (${(range / 2).toFixed(1)}m, ${maxH.toFixed(1)}m)`;
+
+      document.getElementById('tel-v').textContent = deg + '°';
+      document.getElementById('tel-r').textContent = v0 + ' m/s';
+      document.getElementById('tel-i').textContent = range.toFixed(1) + ' m';
+
+      const scaleX = 360 / 165;
+      const scaleY = 120 / 85;
+      const endX = Math.min(395, 24 + range * scaleX);
+      const midX = (24 + endX) / 2;
+      const apexY = Math.max(20, 145 - maxH * scaleY);
+      const ctrlY = 2 * apexY - 145;
+      document.getElementById('proj-path').setAttribute('d', `M 24 145 Q ${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} 145`);
+      document.getElementById('proj-apex-dot').setAttribute('cx', midX.toFixed(1));
+      document.getElementById('proj-apex-dot').setAttribute('cy', apexY.toFixed(1));
+      document.getElementById('proj-land-dot').setAttribute('cx', endX.toFixed(1));
+    }
+
+    function stepVoltage(delta) {
+      const slider = document.getElementById('slider-voltage');
+      const next = Math.min(24, Math.max(1, parseFloat(slider.value) + delta));
+      slider.value = next;
+      updateCircuit();
+      appendLog('STEP_V', `V=${next.toFixed(1)}V`);
+    }
+
+    function resetSim() {
+      if (activeTopic === 'projectile') {
+        document.getElementById('slider-angle').value = 45;
+        document.getElementById('slider-velocity').value = 25;
+        updateProjectile();
+        appendLog('RESET', 'Projectile defaults restored');
+      } else {
+        document.getElementById('slider-voltage').value = 9;
+        document.getElementById('slider-resistance').value = 10;
+        document.getElementById('toggle-switch').checked = true;
+        updateCircuit();
+        appendLog('RESET', 'Circuit defaults restored');
+      }
+    }
+
+    function replaySim() {
+      if (activeTopic === 'projectile') {
+        updateProjectile();
+        appendLog('REPLAY', 'Trajectory re-simulated');
+      } else {
+        updateCircuit();
+        appendLog('REPLAY', 'Current pulse re-simulated');
+      }
+    }
+
+    function toggleFullscreen() {
+      isFullscreen = !isFullscreen;
+      const center = document.getElementById('workspace-center');
+      const right = document.getElementById('workspace-right');
+      const btn = document.getElementById('btn-fullscreen').querySelector('span');
+      if (isFullscreen) {
+        right.hidden = true;
+        center.classList.remove('lg:col-span-6');
+        center.classList.add('lg:col-span-9');
+        btn.textContent = 'fullscreen_exit';
+      } else {
+        right.hidden = false;
+        center.classList.remove('lg:col-span-9');
+        center.classList.add('lg:col-span-6');
+        btn.textContent = 'fullscreen';
+      }
+    }
+
+    let explanationMode = 'intuition';
+
+    const explanationData = {
+      ohms: {
+        formula: 'I = V / R',
+        misconception: 'Watch out: Resistance does not change when you adjust Voltage—it is a fixed property of the resistor.',
+        intuition: 'Current (I) flows in proportion to Voltage (V) and inversely to Resistance (R): more push or a wider path means more flow.',
+        formulaText: 'I = V / R and Power P = V × I = I²R. Doubling V at constant R doubles I and quadruples thermal power.',
+        realworld: 'Used in LED current-limiting resistors, EV battery management, and household circuit breaker sizing.'
+      },
+      binary: {
+        formula: 'O(log₂ n)',
+        misconception: 'Watch out: Binary Search only works when the array is already sorted—unsorted arrays require a linear scan.',
+        intuition: 'Each comparison cuts the remaining search space in half, like opening a dictionary right in the middle.',
+        formulaText: 'mid = floor((L + H) / 2). After k steps, remaining elements ≤ n / 2^k, guaranteeing at most ⌈log₂(n+1)⌉ steps.',
+        realworld: 'Powers database B-tree index lookups, git bisect bug hunting, and autocomplete prefix search.'
+      },
+      projectile: {
+        formula: 'R = v₀² sin(2θ) / g',
+        misconception: 'Watch out: At the highest point (apex), vertical velocity is 0 m/s, but horizontal velocity stays v₀ cos(θ).',
+        intuition: 'Horizontal motion coasts at constant speed while gravity pulls the projectile downward into a symmetric parabola.',
+        formulaText: 'x(t) = v₀ cos(θ)·t, y(t) = v₀ sin(θ)·t − ½gt². Peak height H = v₀² sin²(θ) / 2g.',
+        realworld: 'Applied in robotics trajectory planning, aerospace launch windows, and sports ballistics analytics.'
+      }
+    };
+
+    function setExplanationMode(mode) {
+      explanationMode = mode;
+      const modes = ['intuition', 'formula', 'realworld'];
+      const idle = 'px-gutter-xs py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface';
+      const active = 'px-gutter-xs py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container border border-primary';
+      modes.forEach((m) => {
+        const btn = document.getElementById('exp-tab-' + m);
+        btn.className = m === mode ? active : idle;
+        btn.setAttribute('aria-selected', m === mode ? 'true' : 'false');
+      });
+      const data = explanationData[activeTopic];
+      const textKey = mode === 'formula' ? 'formulaText' : mode;
+      document.getElementById('tutor-explanation').textContent = data[textKey];
+      document.getElementById('exp-formula-chip').textContent = data.formula;
+      document.getElementById('exp-misconception').textContent = data.misconception;
+      appendLog('EXPLAIN_MODE', mode.toUpperCase());
+    }
+
+    function switchTopic(topic) {
+      activeTopic = topic;
+      const ohms = document.getElementById('sim-ohms');
+      const bin = document.getElementById('sim-binary');
+      const proj = document.getElementById('sim-projectile');
+      const tabOhms = document.getElementById('tab-ohms');
+      const tabBin = document.getElementById('tab-binary');
+      const tabProj = document.getElementById('tab-projectile');
+      const idleClass = 'px-gutter-sm py-1 rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface';
+      const activeClass = 'px-gutter-sm py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container border border-primary';
+
+      ohms.hidden = topic !== 'ohms';
+      bin.hidden = topic !== 'binary';
+      proj.hidden = topic !== 'projectile';
+      tabOhms.className = topic === 'ohms' ? activeClass : idleClass;
+      tabBin.className = topic === 'binary' ? activeClass : idleClass;
+      tabProj.className = topic === 'projectile' ? activeClass : idleClass;
+
+      if (topic === 'binary') {
+        document.getElementById('sandbox-uri').textContent = 'sandbox://binary-search-array.html';
+        document.getElementById('tutor-topic-title').textContent = 'Binary Search Algorithm';
+        document.getElementById('tel-k1').textContent = 'target:';
+        document.getElementById('tel-v').textContent = '42';
+        document.getElementById('tel-k2').textContent = 'mid_idx:';
+        document.getElementById('tel-r').textContent = '4';
+        document.getElementById('tel-k3').textContent = 'steps:';
+        document.getElementById('tel-i').textContent = '2 / 4';
+        appendLog('TOPIC_SWITCH', 'Binary Search Array');
+      } else if (topic === 'projectile') {
+        document.getElementById('sandbox-uri').textContent = 'sandbox://projectile-motion.html';
+        document.getElementById('tutor-topic-title').textContent = 'Projectile Motion Kinematics';
+        document.getElementById('tel-k1').textContent = 'angle:';
+        document.getElementById('tel-k2').textContent = 'velocity:';
+        document.getElementById('tel-k3').textContent = 'range:';
+        updateProjectile();
+        appendLog('TOPIC_SWITCH', 'Projectile Motion');
+      } else {
+        document.getElementById('sandbox-uri').textContent = 'sandbox://ohms-law-circuit.html';
+        document.getElementById('tutor-topic-title').textContent = "Ohm's Law & Circuit Dynamics";
+        document.getElementById('tel-k1').textContent = 'voltage:';
+        document.getElementById('tel-k2').textContent = 'resistance:';
+        document.getElementById('tel-k3').textContent = 'current:';
+        updateCircuit();
+        appendLog('TOPIC_SWITCH', "Ohm's Law Circuit");
+      }
+      setExplanationMode(explanationMode);
+    }
+
+    function triggerTutorAction(kind) {
+      const fb = document.getElementById('tutor-feedback');
+      if (activeTopic === 'projectile') {
+        if (kind === 'simpler') fb.textContent = 'Horizontal speed stays constant while gravity pulls the projectile downward, forming a symmetric parabola.';
+        if (kind === 'hint') fb.textContent = 'Hint: On level ground, 45° maximizes horizontal range because sin(2θ) = sin(90°) = 1.';
+        if (kind === 'challenge') fb.textContent = 'Challenge: Hit a target at exactly 50.0 m range using an angle steeper than 60°!';
+        return;
+      }
+      if (kind === 'simpler') fb.textContent = 'Think of Voltage as water pressure, Resistance as pipe narrowness, and Current as water flow.';
+      if (kind === 'hint') fb.textContent = 'Hint: If you double Voltage AND double Resistance at the same time, Current stays identical!';
+      if (kind === 'challenge') fb.textContent = 'Challenge: Configure V and R to produce exactly 1.50 A without exceeding 18 W of power.';
+    }
+
+    function askFollowup(e) {
+      e.preventDefault();
+      const input = document.getElementById('followup-input');
+      const q = input.value.trim();
+      if (!q) return;
+      document.getElementById('tutor-feedback').textContent = `Tutor response to "${q}": Notice how the live graph updates immediately as you adjust the parameter sliders.`;
+      appendLog('TUTOR_Q', q.slice(0, 24));
+      input.value = '';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialTopic = params.get('topic');
+    if (initialTopic === 'binary' || initialTopic === 'projectile') {
+      switchTopic(initialTopic);
+    }
+
+    (function() {
+      let bc = null;
+      try { bc = new BroadcastChannel('synapse-theme'); } catch (e) {}
+
+      function readStoredTheme() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get('theme');
+          if (urlTheme === 'light' || urlTheme === 'dark') {
+            try { localStorage.setItem('synapse-theme', urlTheme); } catch (e) {}
+            return urlTheme === 'light';
+          }
+        } catch (e) {}
+        try { return localStorage.getItem('synapse-theme') === 'light'; } catch (e) { return false; }
+      }
+
+      function syncLinks(isLight) {
+        const themeVal = isLight ? 'light' : 'dark';
+        document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+          const raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('http') || raw.startsWith('#')) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0].split('?');
+          const params = new URLSearchParams(baseAndQuery[1] || '');
+          params.set('theme', themeVal);
+          a.setAttribute('href', baseAndQuery[0] + '?' + params.toString() + (parts[1] ? '#' + parts[1] : ''));
+        });
+      }
+
+      window.applyTheme = function(isLight) {
+        document.documentElement.classList.toggle('light-mode', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn && toggleBtn.getAttribute('role') === 'switch') {
+          toggleBtn.setAttribute('aria-checked', String(!isLight));
+          toggleBtn.classList.toggle('justify-end', !isLight);
+          toggleBtn.classList.toggle('justify-start', isLight);
+        }
+        syncLinks(isLight);
+      };
+
+      function broadcastTheme(isLight) {
+        const theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('synapse-theme', theme); } catch (e) {}
+        try { if (bc) bc.postMessage({ type: 'SYNAPSE_THEME', theme }); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'SYNAPSE_THEME', theme }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top.frames) {
+            for (let i = 0; i < window.top.frames.length; i++) {
+              const f = window.top.frames[i];
+              if (f !== window) f.postMessage({ type: 'SYNAPSE_THEME', theme }, '*');
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.toggleTheme = function() {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
+        window.applyTheme(nextLight);
+        broadcastTheme(nextLight);
+      };
+      window.toggleThemeBtn = window.toggleTheme;
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'synapse-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          window.applyTheme(e.newValue === 'light');
+        }
+      });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && e.data.type === 'SYNAPSE_THEME') {
+            window.applyTheme(e.data.theme === 'light');
+            try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+          }
+        };
+      }
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'SYNAPSE_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+          window.applyTheme(e.data.theme === 'light');
+          try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+        }
+      });
+
+      window.applyTheme(readStoredTheme());
+    })();
+  </script>
+
+
+  <script src="/static/synapse-client.js?v=4"></script>
+  <script src="/static/jantra-3d-sims.js?v=2" defer></script>
+</body></html>

@@ -1,0 +1,498 @@
+/* jantra.AI — Clean Flat UI Performance, 3D Simulation Stage & Multilingual Styles */
+
+:root {
+  --jantra-blue: #4dabff;
+  --jantra-coral: #ff4d6d;
+  --jantra-emerald: #10b981;
+  --jantra-ease: cubic-bezier(0.2, 0, 0, 1);
+  --jantra-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  animation: jantraFadeIn 180ms var(--jantra-ease);
+  overflow-x: hidden;
+}
+
+@keyframes jantraFadeIn {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth GPU-composited card hover (clean flat UI, subtle lift) */
+.topic-card,
+.session-card {
+  transition: transform 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.topic-card:hover,
+.session-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 171, 255, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 171, 255, 0.5);
+}
+
+/* Smooth slider controls */
+input[type="range"] {
+  cursor: pointer;
+}
+
+/* Active generation stage spinner */
+@keyframes jantraSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jantra-spin {
+  display: inline-block;
+  animation: jantraSpin 1s linear infinite;
+}
+
+/* Subtle loading shimmer inside tutor panel */
+@keyframes jantraShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.jantra-loading-text {
+  background: linear-gradient(
+    90deg,
+    rgba(77, 171, 255, 0.35) 25%,
+    rgba(77, 171, 255, 0.9) 50%,
+    rgba(77, 171, 255, 0.35) 75%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: jantraShimmer 1.3s ease-in-out infinite;
+}
+
+/* 3D Simulation canvas containers (the 3D lives inside the simulation!) */
+.jantra-3d-sim-canvas {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 25%, #001a40 0%, #000b1d 55%, #00050d 100%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.jantra-3d-sim-canvas:active {
+  cursor: grabbing;
+}
+
+.jantra-3d-sim-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "Fira Code", monospace;
+  font-size: 11px;
+  color: #80bfff;
+  padding: 6px 10px;
+  background: rgba(0, 16, 38, 0.85);
+  border-top: 1px solid #021c45;
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #4dabff;
+  outline-offset: 2px;
+}
+
+/* Toast polish */
+#jantra-toast {
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+/* =========================================================
+   Universal Language Switcher Widget + Live Detect Pill
+   ========================================================= */
+
+#jantra-lang-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9990;
+  font-family: Montserrat, system-ui, -apple-system, sans-serif;
+}
+
+.jantra-lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(77, 171, 255, 0.45);
+  background: rgba(0, 16, 38, 0.92);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 160ms ease-out, border-color 160ms ease-out;
+}
+
+.jantra-lang-trigger:hover {
+  transform: translateY(-1px);
+  border-color: #4dabff;
+}
+
+.jantra-lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.jantra-lang-popover {
+  position: absolute;
+  bottom: 46px;
+  left: 0;
+  width: 280px;
+  max-height: 360px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid rgba(77, 171, 255, 0.35);
+  background: rgba(0, 16, 38, 0.97);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.72);
+  transform-origin: bottom left;
+  transform: translateY(8px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 160ms var(--jantra-ease), opacity 140ms ease-out;
+}
+
+#jantra-lang-widget.open .jantra-lang-popover {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.jantra-lang-head {
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid rgba(77, 171, 255, 0.16);
+}
+
+.jantra-lang-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #80bfff;
+  margin-bottom: 6px;
+}
+
+.jantra-lang-custom {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(77, 171, 255, 0.3);
+  background: rgba(0, 5, 13, 0.8);
+  color: #ffffff;
+  font-size: 12px;
+  outline: none;
+}
+
+.jantra-lang-custom:focus {
+  border-color: #4dabff;
+}
+
+.jantra-lang-list {
+  overflow-y: auto;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.jantra-lang-item {
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.jantra-lang-item:hover {
+  background: rgba(77, 171, 255, 0.14);
+  color: #ffffff;
+}
+
+.jantra-lang-item.active {
+  background: rgba(77, 171, 255, 0.22);
+  border-color: rgba(77, 171, 255, 0.65);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.jantra-lang-detect-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(77, 171, 255, 0.4);
+  background: rgba(0, 26, 64, 0.9);
+  color: #80bfff;
+  font-family: "Fira Code", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 160ms ease, transform 180ms var(--jantra-ease);
+  pointer-events: none;
+}
+
+.jantra-lang-detect-pill.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Voice Search (Microphone) Controls & Status Pill
+   ========================================================= */
+
+.jantra-voice-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.jantra-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(77, 171, 255, 0.35);
+  background: rgba(0, 26, 64, 0.85);
+  color: #80bfff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+.jantra-voice-btn:hover {
+  background: rgba(77, 171, 255, 0.18);
+  border-color: #4dabff;
+  color: #ffffff;
+}
+
+.jantra-voice-btn:active {
+  transform: scale(0.94);
+}
+
+.jantra-voice-btn .material-symbols-outlined {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.jantra-voice-btn.is-sm {
+  width: 28px;
+  height: 28px;
+}
+
+.jantra-voice-btn.is-sm .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.jantra-voice-btn.is-textarea {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+}
+
+.jantra-voice-btn.is-search {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.jantra-voice-btn.is-search:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.jantra-voice-btn.listening {
+  background: #ff4d6d;
+  border-color: #ff4d6d;
+  color: #ffffff;
+  animation: jantraMicPulse 1.35s ease-out infinite;
+}
+
+.jantra-voice-btn.is-unsupported {
+  opacity: 0.6;
+}
+
+html.light-mode .jantra-voice-btn {
+  background: #e5eaf5;
+  border-color: #94a3b8;
+  color: #0047ab;
+}
+
+html.light-mode .jantra-voice-btn:hover {
+  background: #d6e2f7;
+  border-color: #0047ab;
+  color: #003580;
+}
+
+html.light-mode .jantra-voice-btn.listening {
+  background: #ff4d6d;
+  border-color: #ff4d6d;
+  color: #ffffff;
+}
+
+@keyframes jantraMicPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 77, 109, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 109, 0);
+  }
+}
+
+.jantra-voice-status {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(77, 171, 255, 0.35);
+  background: rgba(0, 26, 64, 0.92);
+  color: #80bfff;
+  font-family: Montserrat, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.jantra-voice-status.visible {
+  display: inline-flex;
+}
+
+.jantra-voice-status.is-listening {
+  border-color: rgba(255, 77, 109, 0.65);
+  background: rgba(77, 15, 34, 0.92);
+  color: #ffb3c1;
+}
+
+.jantra-voice-status.is-ready {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(0, 38, 28, 0.92);
+  color: #6ee7b7;
+}
+
+.jantra-voice-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+html.light-mode .jantra-voice-status {
+  background: #e5eaf5;
+  border-color: #0047ab;
+  color: #0047ab;
+}
+
+html.light-mode .jantra-voice-status.is-listening {
+  background: #ffe4e9;
+  border-color: #d02f4d;
+  color: #9f1239;
+}
+
+html.light-mode .jantra-voice-status.is-ready {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body,
+  .jantra-spin,
+  .jantra-loading-text,
+  .jantra-voice-btn.listening {
+    animation: none !important;
+  }
+  .topic-card,
+  .session-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+body.jantra-reduce-motion *,
+body.jantra-reduce-motion *::before,
+body.jantra-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

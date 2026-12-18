@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jantra.AI — Live Mutation Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#00050d',
+        'on-background': '#ffffff',
+        'surface': '#001026',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#001a40',
+        'on-surface-elevated': '#ffffff',
+        'on-surface-muted': '#cbd5e1',
+        'primary': '#4dabff',
+        'on-primary': '#00050d',
+        'primary-container': '#001a40',
+        'on-primary-container': '#80bfff',
+        'secondary': '#ff4d6d',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#4d0f22',
+        'on-secondary-container': '#ffb3c1',
+        'outline': '#021c45',
+        'outline-strong': '#003366',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#ff3333',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'mutation-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'mutation-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mutation-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* SYNAPSE Theme Tokens — Light (:root / html.light-mode) & Dark (.dark) */
+html.light-mode body,
+html.light-mode .bg-background {
+  background-color: #fcf5f7 !important;
+  color: #0a1931 !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-surface-elevated {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-background,
+html.light-mode .text-on-surface,
+html.light-mode .text-on-surface-elevated {
+  color: #0a1931 !important;
+}
+
+html.light-mode .text-on-surface-muted {
+  color: #4a5568 !important;
+}
+
+html.light-mode .border-outline {
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .border-outline-strong {
+  border-color: #94a3b8 !important;
+}
+
+html.light-mode .bg-primary {
+  background-color: #0047ab !important;
+}
+
+html.light-mode .text-primary {
+  color: #0047ab !important;
+}
+
+html.light-mode .border-primary {
+  border-color: #0047ab !important;
+}
+
+html.light-mode .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-primary-container {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-primary-container {
+  color: #0047ab !important;
+}
+
+html.light-mode .bg-secondary {
+  background-color: #ff4d6d !important;
+}
+
+html.light-mode .text-secondary {
+  color: #d02f4d !important;
+}
+
+html.light-mode .border-secondary {
+  border-color: #ff4d6d !important;
+}
+
+html.light-mode .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-secondary-container {
+  background-color: #ffb3c1 !important;
+}
+
+html.light-mode .text-on-secondary-container {
+  color: #0a1931 !important;
+}
+
+html.light-mode .placeholder-on-surface-muted::placeholder {
+  color: #4a5568 !important;
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="/static/jantra-perf.css?v=2">
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="min-h-16 py-gutter-xs bg-surface border-b border-outline px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../dynamic-workspace/DynamicLearningWorkspace.html" class="inline-flex items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Workspace</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-secondary text-title-lg shrink-0" aria-hidden="true">auto_fix_high</span>
+          <span class="font-headline text-title-lg text-on-surface truncate">jantra.AI — Live Mutation Engine</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode" class="w-9 h-9 rounded bg-surface-elevated border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change shrink-0">
+          <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        </button>
+        <span class="bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm whitespace-nowrap">STATE PRESERVED · ZERO RELOAD</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">
+          Real-Time UI Mutation Pipeline
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose">
+          Watch how jantra.AI captures a student&#39;s slider interaction, processes it through the AI reasoning layer, and injects a new graph and challenge into the live sandbox without resetting state.
+        </p>
+      </div>
+
+      <!-- 5-Stage Mutation Pipeline -->
+      <section class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+        <div class="bg-surface border border-outline-strong rounded-lg p-gutter-md flex flex-col gap-gutter-xs h-full">
+          <span class="font-mono text-mono-sm text-secondary">01 · INPUT</span>
+          <h2 class="font-title text-title-md text-on-surface">Slider Changed</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Student drags Resistance from <span class="font-mono text-on-surface">10Ω → 4Ω</span>.</p>
+        </div>
+        <div class="bg-surface border border-outline-strong rounded-lg p-gutter-md flex flex-col gap-gutter-xs h-full">
+          <span class="font-mono text-mono-sm text-secondary">02 · TELEMETRY</span>
+          <h2 class="font-title text-title-md text-on-surface">Event Received</h2>
+          <p class="font-body text-body-md text-on-surface-muted"><span class="font-mono text-on-surface">postMessage</span> delivers state snapshot in 12ms.</p>
+        </div>
+        <div class="bg-surface border border-outline-strong rounded-lg p-gutter-md flex flex-col gap-gutter-xs h-full">
+          <span class="font-mono text-mono-sm text-primary">03 · REASONING</span>
+          <h2 class="font-title text-title-md text-on-surface">AI Processes</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Detects high power dissipation (<span class="font-mono text-on-surface">20.25W</span>).</p>
+        </div>
+        <div class="bg-surface border border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs h-full">
+          <span class="font-mono text-mono-sm text-primary">04 · MUTATION</span>
+          <h2 class="font-title text-title-md text-on-surface">Component Added</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Injects Thermal Power Curve widget into canvas.</p>
+        </div>
+        <div class="bg-primary-container border border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs h-full">
+          <span class="font-mono text-mono-sm text-on-primary-container">05 · SYNCED</span>
+          <h2 class="font-title text-title-md text-on-primary-container">State Preserved</h2>
+          <p class="font-body text-body-md text-on-primary-container">Existing circuit sliders &amp; history remain intact.</p>
+        </div>
+      </section>
+
+      <!-- Split View: Live Mutating Canvas + Event Timeline -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Mutated Canvas Snapshot -->
+        <div class="lg:col-span-7 bg-surface border border-outline-strong rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Live Simulation Canvas (After Mutation)</h2>
+            <span class="bg-primary-container text-on-primary-container px-gutter-sm py-1 rounded-full font-mono text-mono-sm">+1 COMPONENT INJECTED</span>
+          </div>
+
+          <!-- Existing Preserved Control -->
+          <div class="bg-background border border-outline rounded-md p-gutter-md flex items-center justify-between">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted">Preserved State</p>
+              <p class="font-mono text-title-md text-on-surface">V = 9.0V · R = 4Ω · I = 2.25A</p>
+            </div>
+            <span class="font-mono text-mono-sm text-success">STATE_LOCKED</span>
+          </div>
+
+          <!-- Newly Injected Component -->
+          <div class="bg-background border border-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-secondary flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_chart</span>
+                AI-Injected: Thermal Power Dissipation Graph (P = I²R)
+              </span>
+              <span class="font-mono text-mono-sm text-warning">20.25 W</span>
+            </div>
+            <svg viewBox="0 0 420 110" class="w-full h-28" aria-label="Thermal Power Curve">
+              <line x1="30" y1="15" x2="30" y2="95" stroke="#3B475B" stroke-width="1"></line>
+              <line x1="30" y1="95" x2="400" y2="95" stroke="#3B475B" stroke-width="1"></line>
+              <path d="M 30 92 Q 160 85 260 55 T 390 18" fill="none" stroke="#22D3EE" stroke-width="2.5"></path>
+              <circle cx="350" cy="27" r="5" fill="#F59E0B"></circle>
+              <text x="275" y="22" fill="#F8FAFC" font-family="Space Mono, monospace" font-size="11">20.25W Peak</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Clean Event Timeline -->
+        <div class="lg:col-span-5 bg-surface border border-outline-strong rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface">Mutation Event Timeline</h2>
+          <ol class="flex flex-col gap-gutter-sm font-mono text-mono-sm">
+            <li class="bg-background border border-outline rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="text-secondary">Parameter changed</p>
+                <p class="text-on-surface-muted font-body text-body-md">Resistance slider moved to 4Ω</p>
+              </div>
+              <span class="text-on-surface-muted tabular-nums">14:31:04.12</span>
+            </li>
+            <li class="bg-background border border-outline rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="text-secondary">State received</p>
+                <p class="text-on-surface-muted font-body text-body-md">Telemetry payload validated by host</p>
+              </div>
+              <span class="text-on-surface-muted tabular-nums">14:31:04.14</span>
+            </li>
+            <li class="bg-background border border-outline rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="text-primary">AI response generated</p>
+                <p class="text-on-surface-muted font-body text-body-md">Detected nonlinear power jump at low R</p>
+              </div>
+              <span class="text-on-surface-muted tabular-nums">14:31:04.68</span>
+            </li>
+            <li class="bg-background border border-primary rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="text-primary">New graph added</p>
+                <p class="text-on-surface-muted font-body text-body-md">Thermal Power Curve mounted via DOM patch</p>
+              </div>
+              <span class="text-on-surface-muted tabular-nums">14:31:04.74</span>
+            </li>
+            <li class="bg-background border border-outline rounded p-gutter-sm flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p class="text-success">Learning challenge updated</p>
+                <p class="text-on-surface-muted font-body text-body-md">Prompted student to keep power under 10W</p>
+              </div>
+              <span class="text-on-surface-muted tabular-nums">14:31:04.80</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function() {
+      let bc = null;
+      try { bc = new BroadcastChannel('synapse-theme'); } catch (e) {}
+
+      function readStoredTheme() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get('theme');
+          if (urlTheme === 'light' || urlTheme === 'dark') {
+            try { localStorage.setItem('synapse-theme', urlTheme); } catch (e) {}
+            return urlTheme === 'light';
+          }
+        } catch (e) {}
+        try { return localStorage.getItem('synapse-theme') === 'light'; } catch (e) { return false; }
+      }
+
+      function syncLinks(isLight) {
+        const themeVal = isLight ? 'light' : 'dark';
+        document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+          const raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('http') || raw.startsWith('#')) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0].split('?');
+          const params = new URLSearchParams(baseAndQuery[1] || '');
+          params.set('theme', themeVal);
+          a.setAttribute('href', baseAndQuery[0] + '?' + params.toString() + (parts[1] ? '#' + parts[1] : ''));
+        });
+      }
+
+      window.applyTheme = function(isLight) {
+        document.documentElement.classList.toggle('light-mode', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn && toggleBtn.getAttribute('role') === 'switch') {
+          toggleBtn.setAttribute('aria-checked', String(!isLight));
+          toggleBtn.classList.toggle('justify-end', !isLight);
+          toggleBtn.classList.toggle('justify-start', isLight);
+        }
+        syncLinks(isLight);
+      };
+
+      function broadcastTheme(isLight) {
+        const theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('synapse-theme', theme); } catch (e) {}
+        try { if (bc) bc.postMessage({ type: 'SYNAPSE_THEME', theme }); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'SYNAPSE_THEME', theme }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top.frames) {
+            for (let i = 0; i < window.top.frames.length; i++) {
+              const f = window.top.frames[i];
+              if (f !== window) f.postMessage({ type: 'SYNAPSE_THEME', theme }, '*');
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.toggleTheme = function() {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
+        window.applyTheme(nextLight);
+        broadcastTheme(nextLight);
+      };
+      window.toggleThemeBtn = window.toggleTheme;
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'synapse-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          window.applyTheme(e.newValue === 'light');
+        }
+      });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && e.data.type === 'SYNAPSE_THEME') {
+            window.applyTheme(e.data.theme === 'light');
+            try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+          }
+        };
+      }
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'SYNAPSE_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+          window.applyTheme(e.data.theme === 'light');
+          try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+        }
+      });
+
+      window.applyTheme(readStoredTheme());
+    })();
+  </script>
+
+
+  <script src="/static/synapse-client.js?v=4"></script>
+</body></html>

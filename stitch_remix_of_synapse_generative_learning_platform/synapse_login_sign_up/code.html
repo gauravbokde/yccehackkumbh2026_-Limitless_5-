@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jantra.AI — Login &amp; Sign Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#00050d',
+        'on-background': '#ffffff',
+        'surface': '#001026',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#001a40',
+        'on-surface-elevated': '#ffffff',
+        'on-surface-muted': '#cbd5e1',
+        'primary': '#4dabff',
+        'on-primary': '#00050d',
+        'primary-container': '#001a40',
+        'on-primary-container': '#80bfff',
+        'secondary': '#ff4d6d',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#4d0f22',
+        'on-secondary-container': '#ffb3c1',
+        'outline': '#021c45',
+        'outline-strong': '#003366',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#ff3333',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'mutation-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'mutation-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mutation-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* SYNAPSE Theme Tokens — Light (:root / html.light-mode) & Dark (.dark) */
+html.light-mode body,
+html.light-mode .bg-background {
+  background-color: #fcf5f7 !important;
+  color: #0a1931 !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-surface-elevated {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-background,
+html.light-mode .text-on-surface,
+html.light-mode .text-on-surface-elevated {
+  color: #0a1931 !important;
+}
+
+html.light-mode .text-on-surface-muted {
+  color: #4a5568 !important;
+}
+
+html.light-mode .border-outline {
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .border-outline-strong {
+  border-color: #94a3b8 !important;
+}
+
+html.light-mode .bg-primary {
+  background-color: #0047ab !important;
+}
+
+html.light-mode .text-primary {
+  color: #0047ab !important;
+}
+
+html.light-mode .border-primary {
+  border-color: #0047ab !important;
+}
+
+html.light-mode .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-primary-container {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-primary-container {
+  color: #0047ab !important;
+}
+
+html.light-mode .bg-secondary {
+  background-color: #ff4d6d !important;
+}
+
+html.light-mode .text-secondary {
+  color: #d02f4d !important;
+}
+
+html.light-mode .border-secondary {
+  border-color: #ff4d6d !important;
+}
+
+html.light-mode .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-secondary-container {
+  background-color: #ffb3c1 !important;
+}
+
+html.light-mode .text-on-secondary-container {
+  color: #0a1931 !important;
+}
+
+html.light-mode .placeholder-on-surface-muted::placeholder {
+  color: #4a5568 !important;
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="/static/jantra-perf.css?v=2">
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Auth Header -->
+    <header class="h-16 px-page-margin flex items-center justify-between max-w-7xl w-full mx-auto">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+        <img src="/static/brand-logo.png" alt="jantra.AI logo" class="w-8 h-8 object-contain shrink-0" decoding="async" loading="eager">
+        <span class="font-headline text-title-lg text-on-background tracking-tight" data-design-text-token="title-lg">jantra.AI</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode" class="w-9 h-9 rounded bg-surface border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-gutter-xl">
+      <div class="w-full max-w-md bg-surface border border-outline-strong rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Mode Switcher: Log In / Sign Up -->
+        <div class="grid grid-cols-2 gap-gutter-xs bg-background p-1 rounded border border-outline" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" class="py-gutter-sm rounded font-label text-label-lg bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Log In</span>
+          </button>
+          <button id="tab-signup" type="button" role="tab" aria-selected="false" class="py-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </button>
+        </div>
+
+        <!-- Heading -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="auth-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome back</h1>
+          <p id="auth-subtitle" class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Log in to resume your interactive workspaces and live AI telemetry.
+          </p>
+        </div>
+
+        <!-- Form Fields -->
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <!-- Sign Up Only: Full Name -->
+          <label id="field-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="hidden flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full Name</span>
+            <input type="text" placeholder="Aarav Mehta" class="w-full bg-surface-elevated text-on-surface placeholder-on-surface-muted border border-outline-strong rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <!-- Email -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Email Address</span>
+            <input id="auth-email" type="email" placeholder="aarav.mehta@university.edu" class="w-full bg-surface-elevated text-on-surface placeholder-on-surface-muted border border-outline-strong rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <!-- Password with Reveal -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="auth-password" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Password</label>
+              <button id="forgot-btn" type="button" class="font-label text-label-sm text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Forgot password?</span>
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="auth-password" type="password" placeholder="Enter your password" class="w-full bg-surface-elevated text-on-surface placeholder-on-surface-muted border border-outline-strong rounded pl-gutter-md pr-10 py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2.5 text-on-surface-muted hover:text-on-surface p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sign Up Only: Preferred Language -->
+          <label id="field-lang" class="hidden flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Preferred Learning Language</span>
+            <select class="w-full bg-surface-elevated text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="en" selected>English</option>
+              <option value="hinglish">Hinglish</option>
+            </select>
+          </label>
+
+          <!-- Forgot Password Inline Notice -->
+          <div id="forgot-notice" class="hidden bg-primary-container border border-primary rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-primary-container">
+            Password reset link sent if an account matches your email.
+          </div>
+
+          <!-- Primary CTA -->
+          <a id="auth-submit-link" href="../learning-dashboard/LearningDashboard.html" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative w-full inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-8 py-gutter-sm font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary mt-gutter-xs whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-4 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span id="auth-submit-label" class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out" data-design-text-token="label-lg">Log In to jantra.AI</span>
+            <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[500px] group-hover:h-[500px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-4 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-outline"></div>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">OR CONTINUE WITH</span>
+          <div class="flex-1 h-px bg-outline"></div>
+        </div>
+
+        <!-- Social Alternatives -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../learning-dashboard/LearningDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-elevated text-on-surface-elevated border border-outline-strong px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.2-1 2.3-2 3v2.5h3.2c1.9-1.7 3.1-4.3 3.1-7.3z" fill="#22D3EE"></path>
+              <path d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.5c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.6C4.6 19.7 8 22 12 22z" fill="#14B8A6"></path>
+              <path d="M6.2 13.7c-.2-.6-.3-1.1-.3-1.7s.1-1.1.3-1.7V7.7H2.9C2.3 9 2 10.5 2 12s.3 3 .9 4.3l3.3-2.6z" fill="#F59E0B"></path>
+              <path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8 2 4.6 4.3 2.9 7.7l3.3 2.6C7 7.8 9.3 6 12 6z" fill="#EF4444"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Google</span>
+          </a>
+          <a href="../learning-dashboard/LearningDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-elevated text-on-surface-elevated border border-outline-strong px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">GitHub</span>
+          </a>
+        </div>
+
+        <!-- Footer Switch Hint -->
+        <p class="text-center font-body text-body-md text-on-surface-muted">
+          <span id="switch-prompt">New to jantra.AI?</span>
+          <button id="switch-mode-btn" type="button" class="font-label text-label-lg text-primary hover:text-secondary ml-gutter-xs">Create an account</button>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const fieldName = document.getElementById('field-name');
+      const fieldLang = document.getElementById('field-lang');
+      const heading = document.getElementById('auth-heading');
+      const subtitle = document.getElementById('auth-subtitle');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const forgotBtn = document.getElementById('forgot-btn');
+      const forgotNotice = document.getElementById('forgot-notice');
+      const switchPrompt = document.getElementById('switch-prompt');
+      const switchModeBtn = document.getElementById('switch-mode-btn');
+
+      const passwordInput = document.getElementById('auth-password');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      let currentMode = 'login';
+
+      function setMode(mode) {
+        currentMode = mode;
+        const isSignup = mode === 'signup';
+        tabLogin.setAttribute('aria-selected', String(!isSignup));
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+
+        const activeClasses = 'py-gutter-sm rounded font-label text-label-lg bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change';
+        const inactiveClasses = 'py-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change';
+        tabLogin.className = isSignup ? inactiveClasses : activeClasses;
+        tabSignup.className = isSignup ? activeClasses : inactiveClasses;
+
+        fieldName.classList.toggle('hidden', !isSignup);
+        fieldLang.classList.toggle('hidden', !isSignup);
+        forgotBtn.classList.toggle('hidden', isSignup);
+        forgotNotice.classList.add('hidden');
+
+        if (isSignup) {
+          heading.textContent = 'Create your account';
+          subtitle.textContent = 'Start generating interactive simulations and adaptive AI lessons.';
+          submitLabel.textContent = 'Create jantra.AI Account';
+          switchPrompt.textContent = 'Already have an account?';
+          switchModeBtn.textContent = 'Log in';
+        } else {
+          heading.textContent = 'Welcome back';
+          subtitle.textContent = 'Log in to resume your interactive workspaces and live AI telemetry.';
+          submitLabel.textContent = 'Log In to jantra.AI';
+          switchPrompt.textContent = 'New to jantra.AI?';
+          switchModeBtn.textContent = 'Create an account';
+        }
+      }
+
+      tabLogin.addEventListener('click', () => setMode('login'));
+      tabSignup.addEventListener('click', () => setMode('signup'));
+      switchModeBtn.addEventListener('click', () => setMode(currentMode === 'login' ? 'signup' : 'login'));
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      forgotBtn.addEventListener('click', () => {
+        forgotNotice.classList.remove('hidden');
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'signup') {
+        setMode('signup');
+      }
+    })();
+
+    (function() {
+      let bc = null;
+      try { bc = new BroadcastChannel('synapse-theme'); } catch (e) {}
+
+      function readStoredTheme() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get('theme');
+          if (urlTheme === 'light' || urlTheme === 'dark') {
+            try { localStorage.setItem('synapse-theme', urlTheme); } catch (e) {}
+            return urlTheme === 'light';
+          }
+        } catch (e) {}
+        try { return localStorage.getItem('synapse-theme') === 'light'; } catch (e) { return false; }
+      }
+
+      function syncLinks(isLight) {
+        const themeVal = isLight ? 'light' : 'dark';
+        document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+          const raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('http') || raw.startsWith('#')) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0].split('?');
+          const params = new URLSearchParams(baseAndQuery[1] || '');
+          params.set('theme', themeVal);
+          a.setAttribute('href', baseAndQuery[0] + '?' + params.toString() + (parts[1] ? '#' + parts[1] : ''));
+        });
+      }
+
+      window.applyTheme = function(isLight) {
+        document.documentElement.classList.toggle('light-mode', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn && toggleBtn.getAttribute('role') === 'switch') {
+          toggleBtn.setAttribute('aria-checked', String(!isLight));
+          toggleBtn.classList.toggle('justify-end', !isLight);
+          toggleBtn.classList.toggle('justify-start', isLight);
+        }
+        syncLinks(isLight);
+      };
+
+      function broadcastTheme(isLight) {
+        const theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('synapse-theme', theme); } catch (e) {}
+        try { if (bc) bc.postMessage({ type: 'SYNAPSE_THEME', theme }); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'SYNAPSE_THEME', theme }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top.frames) {
+            for (let i = 0; i < window.top.frames.length; i++) {
+              const f = window.top.frames[i];
+              if (f !== window) f.postMessage({ type: 'SYNAPSE_THEME', theme }, '*');
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.toggleTheme = function() {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
+        window.applyTheme(nextLight);
+        broadcastTheme(nextLight);
+      };
+      window.toggleThemeBtn = window.toggleTheme;
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'synapse-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          window.applyTheme(e.newValue === 'light');
+        }
+      });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && e.data.type === 'SYNAPSE_THEME') {
+            window.applyTheme(e.data.theme === 'light');
+            try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+          }
+        };
+      }
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'SYNAPSE_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+          window.applyTheme(e.data.theme === 'light');
+          try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+        }
+      });
+
+      window.applyTheme(readStoredTheme());
+    })();
+  </script>
+
+
+  <script src="/static/synapse-client.js?v=4"></script>
+</body></html>

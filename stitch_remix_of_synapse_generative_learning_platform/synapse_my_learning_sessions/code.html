@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jantra.AI — My Learning Sessions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#00050d',
+        'on-background': '#ffffff',
+        'surface': '#001026',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#001a40',
+        'on-surface-elevated': '#ffffff',
+        'on-surface-muted': '#cbd5e1',
+        'primary': '#4dabff',
+        'on-primary': '#00050d',
+        'primary-container': '#001a40',
+        'on-primary-container': '#80bfff',
+        'secondary': '#ff4d6d',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#4d0f22',
+        'on-secondary-container': '#ffb3c1',
+        'outline': '#021c45',
+        'outline-strong': '#003366',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#ff3333',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'mutation-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'mutation-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mutation-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* SYNAPSE Theme Tokens — Light (:root / html.light-mode) & Dark (.dark) */
+html.light-mode body,
+html.light-mode .bg-background {
+  background-color: #fcf5f7 !important;
+  color: #0a1931 !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-surface-elevated {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-background,
+html.light-mode .text-on-surface,
+html.light-mode .text-on-surface-elevated {
+  color: #0a1931 !important;
+}
+
+html.light-mode .text-on-surface-muted {
+  color: #4a5568 !important;
+}
+
+html.light-mode .border-outline {
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .border-outline-strong {
+  border-color: #94a3b8 !important;
+}
+
+html.light-mode .bg-primary {
+  background-color: #0047ab !important;
+}
+
+html.light-mode .text-primary {
+  color: #0047ab !important;
+}
+
+html.light-mode .border-primary {
+  border-color: #0047ab !important;
+}
+
+html.light-mode .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-primary-container {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-primary-container {
+  color: #0047ab !important;
+}
+
+html.light-mode .bg-secondary {
+  background-color: #ff4d6d !important;
+}
+
+html.light-mode .text-secondary {
+  color: #d02f4d !important;
+}
+
+html.light-mode .border-secondary {
+  border-color: #ff4d6d !important;
+}
+
+html.light-mode .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-secondary-container {
+  background-color: #ffb3c1 !important;
+}
+
+html.light-mode .text-on-secondary-container {
+  color: #0a1931 !important;
+}
+
+html.light-mode .placeholder-on-surface-muted::placeholder {
+  color: #4a5568 !important;
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="/static/jantra-perf.css?v=2">
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-surface border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <img src="/static/brand-logo.png" alt="jantra.AI logo" class="w-8 h-8 object-contain shrink-0" decoding="async" loading="eager">
+            <span class="font-headline text-title-lg text-on-surface">jantra.AI</span>
+          </a>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Sidebar navigation">
+          <a href="../ai-prompt-input/AIPromptInput.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+            <span>New Learning Session</span>
+          </a>
+          <a href="../my-sessions/MyLearningSessions.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span>My Sessions</span>
+          </a>
+          <a href="../discover-topics/DiscoverTopics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span>Discover Topics</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+          <p class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Recent Sessions</p>
+          <a href="../dynamic-workspace/DynamicLearningWorkspace.html?topic=ohm" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-body-md text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface">
+            <span class="truncate">Ohm&#39;s Law Circuit</span>
+            <span class="font-mono text-mono-sm text-primary">85%</span>
+          </a>
+          <a href="../dynamic-workspace/DynamicLearningWorkspace.html?topic=binary" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-body-md text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface">
+            <span class="truncate">Binary Search Tree</span>
+            <span class="font-mono text-mono-sm text-secondary">60%</span>
+          </a>
+          <a href="../dynamic-workspace/DynamicLearningWorkspace.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-body-md text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface">
+            <span class="truncate">PID Drone Stabilizer</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">40%</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-muted">Dark Mode</span>
+          <button id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle dark or light theme" class="w-11 h-6 bg-primary rounded-full p-0.5 flex items-center justify-end">
+            <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-sm border-t border-outline">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-on-surface truncate">Aarav Mehta</p>
+            <p class="font-mono text-mono-sm text-on-surface-muted truncate">aarav@synapse.edu</p>
+          </div>
+          <a href="../auth/Auth.html" aria-label="Sign out" class="inline-flex items-center gap-1 px-gutter-xs py-1 rounded text-on-surface-muted hover:text-error hover:bg-surface-elevated font-label text-label-sm transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span>Sign out</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Shared Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="relative flex-1 max-w-md">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-muted text-title-lg" aria-hidden="true">search</span>
+          <input id="session-search" type="search" placeholder="Search sessions or concepts..." aria-label="Search sessions or concepts" class="w-full bg-background text-on-surface placeholder-on-surface-muted border border-outline-strong rounded pl-10 pr-gutter-md py-gutter-xs font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <select aria-label="Preferred language" class="bg-surface-elevated text-on-surface border border-outline-strong rounded px-gutter-sm py-gutter-xs font-label text-label-sm">
+            <option value="en" selected>English</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+          <a href="../live-mutation/LiveMutationExperience.html" aria-label="Notifications and Live Mutations" class="relative w-9 h-9 rounded bg-surface-elevated border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-secondary absolute top-1.5 right-1.5" aria-hidden="true"></span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline hover:text-primary">
+            <div class="w-8 h-8 rounded-full bg-primary-container border border-primary flex items-center justify-center font-label text-label-sm text-on-primary-container">AM</div>
+            <span class="hidden sm:inline font-label text-label-sm text-on-surface">Aarav Mehta</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-background">My Learning Sessions</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Resume any interactive workspace with your simulation state and AI tutor history preserved.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <select id="subject-filter" aria-label="Filter by subject" class="bg-surface border border-outline-strong rounded px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface">
+              <option value="all">All Subjects</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Physics">Physics</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sessions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-subject="Electronics" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="session-card bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-primary">ELECTRONICS · DEC 17, 2026</span>
+                <h2 class="font-title text-title-lg text-on-surface">Ohm&#39;s Law &amp; Circuit Dynamics</h2>
+              </div>
+              <button type="button" onclick="this.closest(&#39;.session-card&#39;).remove()" aria-label="Delete session" class="text-on-surface-muted hover:text-error p-1 rounded">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-muted">Mastery Progress</span>
+                <span class="text-primary tabular-nums">85%</span>
+              </div>
+              <div class="h-2 bg-background rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-5/6 rounded-full"></div>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted">Last accessed 12m ago</span>
+              <a href="../dynamic-workspace/DynamicLearningWorkspace.html?topic=ohm" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-7 py-gutter-xs font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-3 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><span class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out">Continue Learning</span><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[260px] group-hover:h-[260px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-3 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </footer>
+          </article>
+
+          <article data-subject="Computer Science" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="session-card bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary">COMPUTER SCIENCE · DEC 16, 2026</span>
+                <h2 class="font-title text-title-lg text-on-surface">Binary Search Array Bounds</h2>
+              </div>
+              <button type="button" onclick="this.closest(&#39;.session-card&#39;).remove()" aria-label="Delete session" class="text-on-surface-muted hover:text-error p-1 rounded">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-muted">Mastery Progress</span>
+                <span class="text-secondary tabular-nums">60%</span>
+              </div>
+              <div class="h-2 bg-background rounded-full overflow-hidden">
+                <div class="h-full bg-secondary w-3/5 rounded-full"></div>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted">Last accessed 1d ago</span>
+              <a href="../dynamic-workspace/DynamicLearningWorkspace.html?topic=binary" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-7 py-gutter-xs font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-3 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><span class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out">Continue Learning</span><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[260px] group-hover:h-[260px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-3 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </footer>
+          </article>
+
+          <article data-subject="Engineering" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="session-card bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-primary">ENGINEERING · DEC 15, 2026</span>
+                <h2 class="font-title text-title-lg text-on-surface">PID Drone Stabilizer</h2>
+              </div>
+              <button type="button" onclick="this.closest(&#39;.session-card&#39;).remove()" aria-label="Delete session" class="text-on-surface-muted hover:text-error p-1 rounded">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-muted">Mastery Progress</span>
+                <span class="text-primary tabular-nums">40%</span>
+              </div>
+              <div class="h-2 bg-background rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-2/5 rounded-full"></div>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted">Last accessed 2d ago</span>
+              <a href="../dynamic-workspace/DynamicLearningWorkspace.html" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-7 py-gutter-xs font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-3 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><span class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out">Continue Learning</span><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[260px] group-hover:h-[260px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-3 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </footer>
+          </article>
+
+          <article data-subject="Physics" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="session-card bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary">PHYSICS · DEC 12, 2026</span>
+                <h2 class="font-title text-title-lg text-on-surface">Double-Slit Wave Interference</h2>
+              </div>
+              <button type="button" onclick="this.closest(&#39;.session-card&#39;).remove()" aria-label="Delete session" class="text-on-surface-muted hover:text-error p-1 rounded">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-muted">Mastery Progress</span>
+                <span class="text-secondary tabular-nums">92%</span>
+              </div>
+              <div class="h-2 bg-background rounded-full overflow-hidden">
+                <div class="h-full bg-secondary w-11/12 rounded-full"></div>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted">Last accessed 5d ago</span>
+              <a href="../dynamic-workspace/DynamicLearningWorkspace.html" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-7 py-gutter-xs font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-3 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><span class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out">Continue Learning</span><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[260px] group-hover:h-[260px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-3 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            </footer>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const searchInput = document.getElementById('session-search');
+      const subjectSelect = document.getElementById('subject-filter');
+      const cards = document.querySelectorAll('.session-card');
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function filterCards() {
+        const q = searchInput.value.trim().toLowerCase();
+        const subj = subjectSelect.value;
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const cardSubj = card.getAttribute('data-subject');
+          const matchesQuery = !q || text.includes(q);
+          const matchesSubj = subj === 'all' || cardSubj === subj;
+          card.classList.toggle('hidden', !(matchesQuery && matchesSubj));
+        });
+      }
+
+      searchInput.addEventListener('input', filterCards);
+      subjectSelect.addEventListener('change', filterCards);
+
+      let bc = null;
+      try { bc = new BroadcastChannel('synapse-theme'); } catch (e) {}
+
+      function readStoredTheme() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get('theme');
+          if (urlTheme === 'light' || urlTheme === 'dark') {
+            try { localStorage.setItem('synapse-theme', urlTheme); } catch (e) {}
+            return urlTheme === 'light';
+          }
+        } catch (e) {}
+        try { return localStorage.getItem('synapse-theme') === 'light'; } catch (e) { return false; }
+      }
+
+      function syncLinks(isLight) {
+        const themeVal = isLight ? 'light' : 'dark';
+        document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+          const raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('http') || raw.startsWith('#')) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0].split('?');
+          const params = new URLSearchParams(baseAndQuery[1] || '');
+          params.set('theme', themeVal);
+          a.setAttribute('href', baseAndQuery[0] + '?' + params.toString() + (parts[1] ? '#' + parts[1] : ''));
+        });
+      }
+
+      window.applyTheme = function(isLight) {
+        document.documentElement.classList.toggle('light-mode', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        if (themeToggle && themeToggle.getAttribute('role') === 'switch') {
+          themeToggle.setAttribute('aria-checked', String(!isLight));
+          themeToggle.classList.toggle('justify-end', !isLight);
+          themeToggle.classList.toggle('justify-start', isLight);
+        }
+        syncLinks(isLight);
+      };
+
+      function broadcastTheme(isLight) {
+        const theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('synapse-theme', theme); } catch (e) {}
+        try { if (bc) bc.postMessage({ type: 'SYNAPSE_THEME', theme }); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'SYNAPSE_THEME', theme }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top.frames) {
+            for (let i = 0; i < window.top.frames.length; i++) {
+              const f = window.top.frames[i];
+              if (f !== window) f.postMessage({ type: 'SYNAPSE_THEME', theme }, '*');
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.toggleTheme = function() {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
+        window.applyTheme(nextLight);
+        broadcastTheme(nextLight);
+      };
+      window.toggleThemeBtn = window.toggleTheme;
+
+      if (themeToggle) themeToggle.addEventListener('click', () => window.toggleTheme());
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'synapse-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          window.applyTheme(e.newValue === 'light');
+        }
+      });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && e.data.type === 'SYNAPSE_THEME') {
+            window.applyTheme(e.data.theme === 'light');
+            try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+          }
+        };
+      }
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'SYNAPSE_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+          window.applyTheme(e.data.theme === 'light');
+          try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+        }
+      });
+
+      window.applyTheme(readStoredTheme());
+    })();
+  </script>
+
+
+  <script src="/static/synapse-client.js?v=4"></script>
+</body></html>

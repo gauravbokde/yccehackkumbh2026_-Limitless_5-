@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jantra.AI — Don&#39;t Just Learn It. Experience It.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#00050d',
+        'on-background': '#ffffff',
+        'surface': '#001026',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#001a40',
+        'on-surface-elevated': '#ffffff',
+        'on-surface-muted': '#cbd5e1',
+        'primary': '#4dabff',
+        'on-primary': '#00050d',
+        'primary-container': '#001a40',
+        'on-primary-container': '#80bfff',
+        'secondary': '#ff4d6d',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#4d0f22',
+        'on-secondary-container': '#ffb3c1',
+        'outline': '#021c45',
+        'outline-strong': '#003366',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#ff3333',
+        'on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'mutation-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'mutation-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mutation-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* SYNAPSE Theme Tokens — Light (:root / html.light-mode) & Dark (.dark) */
+html.light-mode body,
+html.light-mode .bg-background {
+  background-color: #fcf5f7 !important;
+  color: #0a1931 !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-surface-elevated {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-background,
+html.light-mode .text-on-surface,
+html.light-mode .text-on-surface-elevated {
+  color: #0a1931 !important;
+}
+
+html.light-mode .text-on-surface-muted {
+  color: #4a5568 !important;
+}
+
+html.light-mode .border-outline {
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .border-outline-strong {
+  border-color: #94a3b8 !important;
+}
+
+html.light-mode .bg-primary {
+  background-color: #0047ab !important;
+}
+
+html.light-mode .text-primary {
+  color: #0047ab !important;
+}
+
+html.light-mode .border-primary {
+  border-color: #0047ab !important;
+}
+
+html.light-mode .text-on-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-primary-container {
+  background-color: #e5eaf5 !important;
+}
+
+html.light-mode .text-on-primary-container {
+  color: #0047ab !important;
+}
+
+html.light-mode .bg-secondary {
+  background-color: #ff4d6d !important;
+}
+
+html.light-mode .text-secondary {
+  color: #d02f4d !important;
+}
+
+html.light-mode .border-secondary {
+  border-color: #ff4d6d !important;
+}
+
+html.light-mode .text-on-secondary {
+  color: #ffffff !important;
+}
+
+html.light-mode .bg-secondary-container {
+  background-color: #ffb3c1 !important;
+}
+
+html.light-mode .text-on-secondary-container {
+  color: #0a1931 !important;
+}
+
+html.light-mode .placeholder-on-surface-muted::placeholder {
+  color: #4a5568 !important;
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="/static/jantra-perf.css?v=2">
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="border-b border-outline bg-background">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <img src="/static/brand-logo.png" alt="jantra.AI logo" class="w-8 h-8 object-contain shrink-0" decoding="async" loading="eager">
+          <span class="font-headline text-title-lg text-on-background tracking-tight" data-design-text-token="title-lg">jantra.AI</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Main navigation">
+          <a href="../landing-page/LandingPage.html" class="font-label text-label-lg text-on-background">Home</a>
+          <a href="../discover-topics/DiscoverTopics.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">Discover</a>
+          <a href="../my-sessions/MyLearningSessions.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">My Learning</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode" class="w-9 h-9 rounded bg-surface border border-outline-strong flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change shrink-0">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+          <a href="../auth/Auth.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center bg-transparent text-on-surface-muted px-2 sm:px-gutter-sm md:px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:text-on-surface hover:bg-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="../auth/Auth.html?mode=signup" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-5 sm:px-8 py-gutter-sm font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-3.5 h-3.5 sm:w-4 sm:h-4 left-[-25%] z-[9] group-hover:left-2.5 sm:group-hover:left-3.5 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="relative z-[1] -translate-x-2 sm:-translate-x-2.5 group-hover:translate-x-2 sm:group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out" data-design-text-token="label-lg">Get Started</span>
+            <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[240px] group-hover:h-[240px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-3.5 h-3.5 sm:w-4 sm:h-4 right-2.5 sm:right-3.5 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm bg-surface border border-outline-strong px-gutter-md py-gutter-xs rounded-full">
+            <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">LIVE-MUTATING GENERATIVE UI OS</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance" data-design-text-token="display-lg">
+            Don&#39;t Just Learn It. Experience It.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Turn any concept into an interactive learning experience powered by AI. Manipulate live simulations while jantra.AI observes and adapts in real time.
+          </p>
+
+          <!-- Large Topic Input + Primary CTA -->
+          <form class="w-full max-w-2xl bg-surface border border-outline-strong rounded-lg p-gutter-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm" onsubmit="return false;">
+            <div class="flex-1 flex items-center gap-gutter-sm px-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">neurology</span>
+              <input id="hero-topic-input" type="text" placeholder="Enter any concept (e.g. How does a PID controller stabilize a drone?)" aria-label="Enter any educational topic or concept" class="w-full bg-transparent border-0 text-on-surface placeholder-on-surface-muted font-body text-body-md focus:ring-0 focus:outline-none py-gutter-sm">
+            </div>
+            <a href="../loading-generation/LoadingGeneration.html" data-component-id="button-flow" data-component-type="button" data-component-variant="flow" class="group relative inline-flex items-center justify-center gap-1 overflow-hidden rounded-full border-[1.5px] border-primary bg-transparent px-8 py-gutter-sm font-label text-label-lg text-on-background cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-transparent hover:text-on-primary hover:rounded-md active:scale-[0.95] whitespace-nowrap shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 left-[-25%] z-[9] group-hover:left-3.5 transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              <span class="relative z-[1] -translate-x-2.5 group-hover:translate-x-2.5 transition-all duration-[700ms] ease-out" data-design-text-token="label-lg">Generate Learning Experience</span>
+              <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full opacity-0 group-hover:w-[420px] group-hover:h-[420px] group-hover:opacity-100 transition-all duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]" aria-hidden="true"></span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute w-4 h-4 right-3.5 z-[9] group-hover:right-[-25%] transition-all duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </form>
+
+          <!-- Suggested Topic Chips -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm" aria-label="Suggested topics">
+            <span class="font-label text-label-sm text-on-surface-muted mr-gutter-xs">Try:</span>
+            <button onclick="pickHeroTopic(&#39;Binary Search&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">Binary Search</span>
+            </button>
+            <button onclick="pickHeroTopic(&#34;Newton&#39;s Laws&#34;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">Newton&#39;s Laws</span>
+            </button>
+            <button onclick="pickHeroTopic(&#34;Ohm&#39;s Law&#34;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">Ohm&#39;s Law</span>
+            </button>
+            <button onclick="pickHeroTopic(&#39;Machine Learning&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">Machine Learning</span>
+            </button>
+            <button onclick="pickHeroTopic(&#39;Calculus&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">Calculus</span>
+            </button>
+            <button onclick="pickHeroTopic(&#39;PID Controller&#39;)" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-surface border border-outline-strong text-on-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:border-primary hover:bg-primary-container hover:text-on-primary-container">
+              <span data-design-text-token="label-sm">PID Controller</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Interactive Simulation Preview -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div class="bg-surface border border-outline-strong rounded-lg overflow-hidden">
+          <div class="border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md bg-surface-elevated">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">jantra.AI_WORKSPACE // PID_DRONE_STABILIZER.html</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../dynamic-workspace/DynamicLearningWorkspace.html" class="bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">OPEN FULL WORKSPACE</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Mini AI Tutor -->
+            <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-8 h-8 rounded-full bg-primary-container border border-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">smart_toy</span>
+                </div>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">AI Tutor</p>
+                  <p id="preview-tutor-status" class="font-mono text-mono-sm text-secondary">Observing Kp = 1.80</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Notice how increasing proportional gain <span class="font-mono text-on-surface">Kp</span> speeds up altitude recovery, but adds overshoot. Try raising <span class="font-mono text-on-surface">Kd</span> to damp the oscillation.
+              </p>
+              <div class="bg-surface-elevated border border-outline rounded-md p-gutter-sm">
+                <p class="font-label text-label-sm text-secondary mb-gutter-xs">AI Challenge</p>
+                <p class="font-body text-body-md text-on-surface">Settle the step response within 1.2s with less than 5% overshoot.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Preview Canvas -->
+            <div class="lg:col-span-6 p-gutter-lg flex flex-col gap-gutter-md bg-background">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Step Response: Altitude (m) vs Time (s)</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">Target: 10.0m</span>
+              </div>
+              <div class="bg-surface border border-outline rounded-md p-gutter-md">
+                <svg viewBox="0 0 520 200" class="w-full h-48" aria-label="PID Step Response Graph">
+                  <line x1="40" y1="20" x2="40" y2="170" stroke="#3B475B" stroke-width="1"></line>
+                  <line x1="40" y1="170" x2="500" y2="170" stroke="#3B475B" stroke-width="1"></line>
+                  <line x1="40" y1="60" x2="500" y2="60" stroke="#22D3EE" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <path id="pid-curve" d="M 40 170 C 90 170, 110 35, 160 45 C 200 53, 220 70, 260 58 C 300 55, 340 61, 500 60" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"></path>
+                  <circle id="pid-peak" cx="160" cy="45" r="4" fill="#22D3EE"></circle>
+                  <text x="45" y="52" fill="#22D3EE" font-family="Space Mono, monospace" font-size="11">Setpoint (10.0m)</text>
+                  <text id="pid-overshoot-label" x="168" y="40" fill="#F8FAFC" font-family="Space Mono, monospace" font-size="11">Overshoot +12.4%</text>
+                </svg>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <label class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface-muted">Kp</span>
+                    <span id="val-kp" class="text-primary tabular-nums">1.80</span>
+                  </div>
+                  <input id="slider-kp" type="range" min="0.5" max="3.0" step="0.1" value="1.8" oninput="updatePidPreview()" class="accent-primary w-full">
+                </label>
+                <label class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface-muted">Ki</span>
+                    <span id="val-ki" class="text-secondary tabular-nums">0.35</span>
+                  </div>
+                  <input id="slider-ki" type="range" min="0.0" max="1.0" step="0.05" value="0.35" oninput="updatePidPreview()" class="accent-secondary w-full">
+                </label>
+                <label class="bg-surface border border-outline rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex justify-between font-mono text-mono-sm">
+                    <span class="text-on-surface-muted">Kd</span>
+                    <span id="val-kd" class="text-primary tabular-nums">0.72</span>
+                  </div>
+                  <input id="slider-kd" type="range" min="0.1" max="1.5" step="0.05" value="0.72" oninput="updatePidPreview()" class="accent-primary w-full">
+                </label>
+              </div>
+            </div>
+
+            <!-- Mini Telemetry -->
+            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Live Telemetry</p>
+              <div id="preview-telemetry" class="flex flex-col gap-gutter-sm font-mono text-mono-sm">
+                <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+                  <span class="text-secondary">14:22:08</span> <span class="text-on-surface">slider_change(Kp=1.80)</span>
+                </div>
+                <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+                  <span class="text-primary">14:22:09</span> <span class="text-on-surface">ui_mutate(overshoot_pin)</span>
+                </div>
+                <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+                  <span class="text-primary">14:22:09</span> <span class="text-on-surface">tutor_hint(damping_ratio)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards -->
+      <section id="features" class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-10 h-10 rounded-md bg-primary-container border border-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">widgets</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Generative UI</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              No static templates. Every topic generates custom sliders, diagrams, equations, and interactive simulations tailored to the concept.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-10 h-10 rounded-md bg-secondary-container border border-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">psychology</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Adaptive Learning</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              jantra.AI observes every parameter you tweak and dynamically mutates the workspace with targeted hints, graphs, and challenges.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-10 h-10 rounded-md bg-primary-container border border-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">sync_alt</span>
+            </div>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Live Interaction</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Bidirectional telemetry streams state between your sandboxed simulation and the AI reasoning engine without losing progress.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline bg-surface py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-on-surface-muted">jantra.AI — Learn by Exploring. Understand by Interacting.</p>
+        <p class="font-mono text-mono-sm text-on-surface-muted">ED-01 Live-Mutating Generative UI Learning OS</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    function pickHeroTopic(topic) {
+      const input = document.getElementById('hero-topic-input');
+      if (input) {
+        input.value = topic;
+        input.focus();
+      }
+    }
+
+    function updatePidPreview() {
+      const kp = parseFloat(document.getElementById('slider-kp').value);
+      const ki = parseFloat(document.getElementById('slider-ki').value);
+      const kd = parseFloat(document.getElementById('slider-kd').value);
+
+      document.getElementById('val-kp').textContent = kp.toFixed(2);
+      document.getElementById('val-ki').textContent = ki.toFixed(2);
+      document.getElementById('val-kd').textContent = kd.toFixed(2);
+      document.getElementById('preview-tutor-status').textContent = 'Observing Kp = ' + kp.toFixed(2);
+
+      // Compute overshoot & peak Y based on Kp, Ki, Kd
+      const overshoot = Math.max(0, (kp * 11 - kd * 14 + ki * 8));
+      const peakY = Math.max(25, Math.min(60, 60 - overshoot * 1.1));
+      const settleY = Math.max(54, Math.min(66, 60 + (ki - 0.35) * 8));
+
+      const d = `M 40 170 C 90 170, 110 ${Math.round(peakY - 8)}, 160 ${Math.round(peakY)} C 200 ${Math.round(peakY + 12)}, 220 ${Math.round(settleY + 10)}, 260 ${Math.round(settleY - 2)} C 300 ${Math.round(settleY - 4)}, 340 ${Math.round(settleY + 1)}, 500 60`;
+      document.getElementById('pid-curve').setAttribute('d', d);
+
+      const peakDot = document.getElementById('pid-peak');
+      peakDot.setAttribute('cy', Math.round(peakY));
+
+      const label = document.getElementById('pid-overshoot-label');
+      label.setAttribute('y', Math.round(peakY - 6));
+      label.textContent = 'Overshoot +' + overshoot.toFixed(1) + '%';
+
+      const telemetry = document.getElementById('preview-telemetry');
+      if (telemetry) {
+        const now = new Date().toTimeString().slice(0, 8);
+        telemetry.innerHTML = `
+          <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+            <span class="text-secondary">${now}</span> <span class="text-on-surface">slider_change(Kp=${kp.toFixed(2)})</span>
+          </div>
+          <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+            <span class="text-primary">${now}</span> <span class="text-on-surface">ui_mutate(overshoot_${overshoot.toFixed(1)}%)</span>
+          </div>
+          <div class="bg-surface-elevated border border-outline rounded p-gutter-sm">
+            <span class="text-primary">${now}</span> <span class="text-on-surface">${overshoot < 5 ? 'challenge_passed(damped)' : 'tutor_hint(increase_Kd)'}</span>
+          </div>
+        `;
+      }
+    }
+
+    (function() {
+      let bc = null;
+      try { bc = new BroadcastChannel('synapse-theme'); } catch (e) {}
+
+      function readStoredTheme() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get('theme');
+          if (urlTheme === 'light' || urlTheme === 'dark') {
+            try { localStorage.setItem('synapse-theme', urlTheme); } catch (e) {}
+            return urlTheme === 'light';
+          }
+        } catch (e) {}
+        try { return localStorage.getItem('synapse-theme') === 'light'; } catch (e) { return false; }
+      }
+
+      function syncLinks(isLight) {
+        const themeVal = isLight ? 'light' : 'dark';
+        document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+          const raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('http') || raw.startsWith('#')) return;
+          const parts = raw.split('#');
+          const baseAndQuery = parts[0].split('?');
+          const params = new URLSearchParams(baseAndQuery[1] || '');
+          params.set('theme', themeVal);
+          a.setAttribute('href', baseAndQuery[0] + '?' + params.toString() + (parts[1] ? '#' + parts[1] : ''));
+        });
+      }
+
+      window.applyTheme = function(isLight) {
+        document.documentElement.classList.toggle('light-mode', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn && toggleBtn.getAttribute('role') === 'switch') {
+          toggleBtn.setAttribute('aria-checked', String(!isLight));
+          toggleBtn.classList.toggle('justify-end', !isLight);
+          toggleBtn.classList.toggle('justify-start', isLight);
+        }
+        syncLinks(isLight);
+      };
+
+      function broadcastTheme(isLight) {
+        const theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('synapse-theme', theme); } catch (e) {}
+        try { if (bc) bc.postMessage({ type: 'SYNAPSE_THEME', theme }); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'SYNAPSE_THEME', theme }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top.frames) {
+            for (let i = 0; i < window.top.frames.length; i++) {
+              const f = window.top.frames[i];
+              if (f !== window) f.postMessage({ type: 'SYNAPSE_THEME', theme }, '*');
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.toggleTheme = function() {
+        const nextLight = !document.documentElement.classList.contains('light-mode');
+        window.applyTheme(nextLight);
+        broadcastTheme(nextLight);
+      };
+      window.toggleThemeBtn = window.toggleTheme;
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'synapse-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          window.applyTheme(e.newValue === 'light');
+        }
+      });
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && e.data.type === 'SYNAPSE_THEME') {
+            window.applyTheme(e.data.theme === 'light');
+            try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+          }
+        };
+      }
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'SYNAPSE_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+          window.applyTheme(e.data.theme === 'light');
+          try { localStorage.setItem('synapse-theme', e.data.theme); } catch (err) {}
+        }
+      });
+
+      window.applyTheme(readStoredTheme());
+    })();
+  </script>
+
+
+  <script src="/static/synapse-client.js?v=4"></script>
+  <script src="/static/jantra-3d-sims.js?v=2" defer></script>
+</body></html>
