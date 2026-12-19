@@ -13,14 +13,15 @@ def sanitize_text(value: str) -> str:
     return html.escape(value or "", quote=True)
 
 
-def build_sandbox_csp() -> str:
-    """Return a strict Content Security Policy for the generated learning iframe."""
+def build_sandbox_csp(script_origin: str | None = None) -> str:
+    """Return a strict yet media/vendor-capable Content Security Policy for the generated learning iframe."""
+    extra_script = f" {script_origin}" if script_origin else ""
     return (
         "default-src 'none'; "
-        "script-src 'unsafe-inline'; "
+        f"script-src 'unsafe-inline'{extra_script}; "
         "style-src 'unsafe-inline'; "
-        "img-src data: blob:; "
-        "font-src data:; "
+        "img-src 'self' data: blob: https:; "
+        "font-src 'self' data: https:; "
         "connect-src 'none'; "
         "frame-ancestors 'self';"
     )

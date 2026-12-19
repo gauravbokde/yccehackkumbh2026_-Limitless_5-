@@ -10,6 +10,7 @@ from app.core.generation_engine import GenerationEngine, generation_engine
 from app.core.language_detector import resolve_language
 from app.core.mutation_engine import MutationEngine, mutation_engine
 from app.core.repair_engine import RepairEngine, repair_engine
+from app.core.showcase_labs import match_showcase_lab
 from app.core.simulation_engine import SimulationEngine, simulation_engine
 from app.core.telemetry_engine import TelemetryEngine, telemetry_engine
 from app.core.topic_analyzer import TopicAnalyzer, topic_analyzer
@@ -92,6 +93,9 @@ class Orchestrator:
     def _run_generation(self, topic: str, difficulty: str, language: str):
         key = self._cache_key(topic, difficulty, language)
         if self._use_single_pass():
+            showcase = match_showcase_lab(topic=topic, language=language)
+            if showcase is not None:
+                return showcase
             cached = self._cache_get(key)
             if cached is not None:
                 return cached

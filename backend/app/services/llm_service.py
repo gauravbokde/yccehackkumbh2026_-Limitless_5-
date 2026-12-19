@@ -249,7 +249,7 @@ class LLMService:
         from google import genai
         from google.genai import types
 
-        client = self._get_gemini_client(api_key or settings.gemini_api_key_list[0], timeout_ms=12000)
+        client = self._get_gemini_client(api_key or settings.gemini_api_key_list[0], timeout_ms=16000)
         cfg_kwargs: dict[str, Any] = {
             "system_instruction": system_instruction,
             "response_mime_type": "application/json",

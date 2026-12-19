@@ -4,7 +4,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api import generation, health, language, mutations, repair, sessions, telemetry, tutor
+from app.api import clarify, generation, health, language, mutations, repair, sessions, telemetry, tutor
 from app.config import BASE_DIR, FRONTEND_DIR, settings
 
 
@@ -43,7 +43,9 @@ async def add_performance_and_security_headers(request: Request, call_next):
     response = await call_next(request)
     path = request.url.path
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    if path.startswith("/static/") and path.endswith((".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico")):
+    if path.startswith("/static/vendor/") and path.endswith(".js"):
+        response.headers.setdefault("Cache-Control", "public, max-age=604800, immutable")
+    elif path.startswith("/static/") and path.endswith((".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico")):
         response.headers.setdefault("Cache-Control", "public, max-age=604800, immutable")
     elif path.startswith("/static/") and path.endswith((".js", ".css")):
         ttl = "86400, immutable" if request.query_params.get("v") else "300"
@@ -56,6 +58,7 @@ async def add_performance_and_security_headers(request: Request, call_next):
 
 app.include_router(health.router)
 app.include_router(language.router)
+app.include_router(clarify.router)
 app.include_router(generation.router)
 app.include_router(sessions.router)
 app.include_router(telemetry.router)

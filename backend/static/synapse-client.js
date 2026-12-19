@@ -369,13 +369,178 @@
     }
   }
 
-  async function launchTopicSession(topic, difficulty, language, triggerEl) {
+  async function clarifyTopic(topic, language = "Auto") {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3800) : null;
+    try {
+      return await apiJson("/api/clarify", {
+        method: "POST",
+        body: JSON.stringify({ topic, language }),
+        signal: controller ? controller.signal : undefined,
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function showClarificationModal(clarifyData, onPick) {
+    const existing = document.getElementById("jantra-clarify-backdrop");
+    if (existing) existing.remove();
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "jantra-clarify-backdrop";
+    backdrop.className = "jantra-clarify-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Clarify your search topic");
+
+    const dialog = document.createElement("div");
+    dialog.className = "jantra-clarify-dialog";
+
+    const head = document.createElement("div");
+    head.className = "jantra-clarify-head";
+
+    const badge = document.createElement("span");
+    badge.className = "jantra-clarify-badge";
+    badge.textContent = "Quick Question";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "jantra-clarify-close";
+    closeBtn.setAttribute("aria-label", "Close");
+    closeBtn.textContent = "×";
+
+    head.appendChild(badge);
+    head.appendChild(closeBtn);
+
+    const question = document.createElement("h2");
+    question.className = "jantra-clarify-question";
+    question.textContent = clarifyData.question || `Which meaning of "${clarifyData.original_topic}" would you like to explore?`;
+
+    const sub = document.createElement("p");
+    sub.className = "jantra-clarify-sub";
+    sub.textContent = `You searched: "${clarifyData.original_topic}" — pick the exact focus so jantra.AI builds the right 3D lab.`;
+
+    const optionsWrap = document.createElement("div");
+    optionsWrap.className = "jantra-clarify-options";
+
+    let closed = false;
+    function close() {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener("keydown", onKey);
+      backdrop.remove();
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+    document.addEventListener("keydown", onKey);
+    closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+
+    (clarifyData.options || []).forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jantra-clarify-option";
+
+      const dom = document.createElement("span");
+      dom.className = "jantra-clarify-domain";
+      dom.textContent = opt.domain || "STEM";
+
+      const title = document.createElement("span");
+      title.className = "jantra-clarify-opt-title";
+      title.textContent = opt.label || opt.refined_topic;
+
+      const desc = document.createElement("span");
+      desc.className = "jantra-clarify-opt-desc";
+      desc.textContent = opt.description || "";
+
+      btn.appendChild(dom);
+      btn.appendChild(title);
+      if (opt.description) btn.appendChild(desc);
+
+      btn.addEventListener("click", () => {
+        close();
+        onPick(opt.refined_topic || opt.label);
+      });
+      optionsWrap.appendChild(btn);
+    });
+
+    const customForm = document.createElement("form");
+    customForm.className = "jantra-clarify-custom";
+    const customInput = document.createElement("input");
+    customInput.type = "text";
+    customInput.placeholder = "Or type a specific focus (e.g. 'with numerical example')...";
+    const customBtn = document.createElement("button");
+    customBtn.type = "submit";
+    customBtn.textContent = "Build";
+    customForm.appendChild(customInput);
+    customForm.appendChild(customBtn);
+    customForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const extra = customInput.value.trim();
+      if (!extra) return;
+      close();
+      onPick(`${clarifyData.original_topic} — ${extra}`);
+    });
+
+    const skipBtn = document.createElement("button");
+    skipBtn.type = "button";
+    skipBtn.className = "jantra-clarify-skip";
+    skipBtn.textContent = "Continue with original search";
+    skipBtn.addEventListener("click", () => {
+      close();
+      onPick(clarifyData.original_topic);
+    });
+
+    dialog.appendChild(head);
+    dialog.appendChild(question);
+    dialog.appendChild(sub);
+    dialog.appendChild(optionsWrap);
+    dialog.appendChild(customForm);
+    dialog.appendChild(skipBtn);
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+    const firstOpt = optionsWrap.querySelector("button");
+    if (firstOpt) firstOpt.focus();
+  }
+
+  async function launchTopicSession(topic, difficulty, language, triggerEl, opts = {}) {
     const prefs = getPrefs();
     const finalTopic = (topic || "").trim() || "How does a PID controller stabilize a drone?";
     const finalDiff = (difficulty || prefs.difficulty || "beginner").toLowerCase();
     const finalLang = resolveEffectiveLanguage(finalTopic, language || prefs.language || "Auto");
 
     if (triggerEl && triggerEl.dataset.jantraBusy === "1") return;
+
+    // Ask a quick clarifying question if the search term is ambiguous across domains (e.g. "transformer")
+    if (!opts.skipClarify) {
+      try {
+        if (triggerEl) {
+          triggerEl.dataset.jantraBusy = "1";
+          triggerEl.style.opacity = "0.75";
+        }
+        const clarifyRes = await clarifyTopic(finalTopic, finalLang);
+        if (triggerEl) {
+          delete triggerEl.dataset.jantraBusy;
+          triggerEl.style.opacity = "";
+        }
+        if (clarifyRes && clarifyRes.needs_clarification && Array.isArray(clarifyRes.options) && clarifyRes.options.length >= 2) {
+          showClarificationModal(clarifyRes, (chosenTopic) => {
+            launchTopicSession(chosenTopic, finalDiff, finalLang, triggerEl, { skipClarify: true });
+          });
+          return;
+        }
+      } catch {
+        if (triggerEl) {
+          delete triggerEl.dataset.jantraBusy;
+          triggerEl.style.opacity = "";
+        }
+      }
+    }
+
     if (triggerEl) {
       triggerEl.dataset.jantraBusy = "1";
       triggerEl.style.opacity = "0.7";
@@ -397,6 +562,7 @@
   }
 
   window.JantraClient = {
+    clarifyTopic,
     generateLearningExperience,
     createPendingSession,
     streamGeneration,
@@ -417,11 +583,23 @@
   // --- Sandboxed Iframe Builder (Strict Isolation + Allowlisted Mutations) ---
 
   function buildSandboxSrcdoc(sessionId, generatedApp, sandboxCsp) {
-    const csp =
+    const origin = window.location.origin;
+    let csp =
       sandboxCsp ||
-      "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';";
+      `default-src 'none'; script-src 'unsafe-inline' ${origin}; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'none';`;
+    // Strip frame-ancestors when delivered via <meta> (browsers ignore it and log a noisy warning)
+    csp = csp.replace(/frame-ancestors\s+[^;]+;?\s*/gi, "").trim();
+    // Always permit local vendor scripts (Three.js, OrbitControls, Chart.js, GSAP) from parent origin
+    if (origin && !csp.includes(origin)) {
+      if (csp.includes("script-src 'unsafe-inline'")) {
+        csp = csp.replace("script-src 'unsafe-inline'", `script-src 'unsafe-inline' ${origin}`);
+      } else {
+        csp = `script-src 'unsafe-inline' ${origin}; ` + csp;
+      }
+    }
+    const vendorBase = `${origin}/static/vendor`;
     const safeSessionId = JSON.stringify(sessionId);
-    const parentOrigin = JSON.stringify(window.location.origin);
+    const parentOrigin = JSON.stringify(origin);
 
     const runtimeBridge = `
       (function () {
@@ -516,6 +694,33 @@
 
           root.appendChild(card);
         });
+
+        // Automatic fallback telemetry bridge so EVERY slider/control updates parent workspace live
+        const autoBound = new WeakSet();
+        function bindAutoTelemetry() {
+          const allInputs = document.querySelectorAll('input[type="range"], input[type="number"], input[type="checkbox"], select');
+          allInputs.forEach(function (inp) {
+            if (autoBound.has(inp)) return;
+            autoBound.add(inp);
+            const evName = (inp.type === "checkbox" || inp.tagName.toLowerCase() === "select") ? "change" : "input";
+            inp.addEventListener(evName, function () {
+              const stateObj = {};
+              document.querySelectorAll('input[type="range"], input[type="number"], input[type="checkbox"], select').forEach(function (el) {
+                const key = el.id || el.name;
+                if (!key) return;
+                stateObj[key] = el.type === "checkbox" ? el.checked : (el.type === "range" || el.type === "number" ? Number(el.value) : el.value);
+              });
+              const pName = inp.id || inp.name || "parameter";
+              const pVal = inp.type === "checkbox" ? inp.checked : (inp.type === "range" || inp.type === "number" ? Number(inp.value) : inp.value);
+              window.emitTelemetry(pName, pVal, stateObj);
+            });
+          });
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () { setTimeout(bindAutoTelemetry, 120); });
+        } else {
+          setTimeout(bindAutoTelemetry, 120);
+        }
       })();
     `;
 
@@ -849,6 +1054,496 @@
       })();
     `;
 
+    const jantraVisualEnhancer = `
+      (function () {
+        function createPlaceholderSvg(label) {
+          const safe = String(label || "Visual diagram").replace(/[<>&"]/g, "");
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">' +
+            '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#07254d"/><stop offset="100%" stop-color="#020a18"/></linearGradient></defs>' +
+            '<rect width="640" height="320" rx="16" fill="url(#bg)" stroke="#4dabff" stroke-opacity="0.35" stroke-width="2"/>' +
+            '<circle cx="320" cy="138" r="34" fill="none" stroke="#4dabff" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+            '<path d="M300 148 L314 132 L326 144 L336 130 L346 148 Z" fill="#4dabff" fill-opacity="0.5"/>' +
+            '<text x="320" y="206" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16" font-weight="600">' + safe + '</text>' +
+            '<text x="320" y="230" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="12">Offline diagram placeholder</text>' +
+            '</svg>';
+          return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function openLightbox(sourceEl) {
+          let modal = document.getElementById("jantra-img-lightbox");
+          if (modal) modal.remove();
+          modal = document.createElement("div");
+          modal.id = "jantra-img-lightbox";
+          modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,6,18,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;";
+          const close = function () { modal.remove(); };
+          modal.addEventListener("click", close);
+
+          if (sourceEl.tagName.toLowerCase() === "img") {
+            const big = document.createElement("img");
+            big.src = sourceEl.currentSrc || sourceEl.src;
+            big.alt = sourceEl.alt || "";
+            big.style.cssText = "max-width:94vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,0.85);cursor:default;";
+            big.addEventListener("click", function (e) { e.stopPropagation(); });
+            modal.appendChild(big);
+          } else if (sourceEl.tagName.toLowerCase() === "svg") {
+            const clone = sourceEl.cloneNode(true);
+            clone.style.cssText = "width:min(90vw,900px);max-height:88vh;height:auto;background:#001026;padding:18px;border-radius:14px;border:1px solid rgba(77,171,255,0.45);box-shadow:0 24px 60px rgba(0,0,0,0.85);cursor:default;";
+            clone.addEventListener("click", function (e) { e.stopPropagation(); });
+            modal.appendChild(clone);
+          }
+
+          const hint = document.createElement("div");
+          hint.textContent = "Click anywhere or press Esc to close";
+          hint.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:12px;font-family:system-ui,sans-serif;background:rgba(0,16,38,0.85);padding:6px 12px;border-radius:999px;border:1px solid rgba(77,171,255,0.3);";
+          modal.appendChild(hint);
+          document.body.appendChild(modal);
+        }
+
+        function enhanceMedia() {
+          document.querySelectorAll("img").forEach(function (img) {
+            if (img.dataset.jantraVis === "1") return;
+            img.dataset.jantraVis = "1";
+            img.decoding = "async";
+            img.setAttribute("referrerpolicy", "no-referrer");
+            img.addEventListener("error", function () {
+              if (img.dataset.jantraFallback === "1") return;
+              img.dataset.jantraFallback = "1";
+              img.src = createPlaceholderSvg(img.alt || "Simulation Diagram");
+            });
+            img.addEventListener("click", function () { openLightbox(img); });
+          });
+          document.querySelectorAll("svg").forEach(function (svg) {
+            if (svg.dataset.jantraVis === "1") return;
+            const rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : { width: 0, height: 0 };
+            if ((rect.width && rect.width < 90) && (rect.height && rect.height < 90)) return;
+            svg.dataset.jantraVis = "1";
+            svg.addEventListener("click", function () { openLightbox(svg); });
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            const m = document.getElementById("jantra-img-lightbox");
+            if (m) m.remove();
+          }
+        });
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", enhanceMedia);
+        } else {
+          enhanceMedia();
+        }
+        setTimeout(enhanceMedia, 350);
+      })();
+    `;
+
+    const jantraKitBridge = `
+      (function () {
+        function createThreeStudio(container, opts) {
+          const o = opts || {};
+          let targetEl = typeof container === "string" ? document.querySelector(container) : container;
+          if (!targetEl || !window.THREE) return null;
+
+          // BUGFIX: If caller passes a <canvas>, wrap/replace it with a <div> so WebGL never nests canvas-in-canvas!
+          let existingCanvas = null;
+          if (targetEl.tagName && targetEl.tagName.toLowerCase() === "canvas") {
+            existingCanvas = targetEl;
+            const host = document.createElement("div");
+            host.className = existingCanvas.className || "";
+            if (existingCanvas.parentElement) {
+              existingCanvas.parentElement.insertBefore(host, existingCanvas);
+              host.appendChild(existingCanvas);
+            }
+            targetEl = host;
+          }
+
+          const height = Math.max(240, Number(o.height || 360));
+          if (!targetEl.style.height && !targetEl.style.minHeight) {
+            targetEl.style.minHeight = height + "px";
+          }
+          targetEl.style.position = targetEl.style.position || "relative";
+          targetEl.style.overflow = "hidden";
+          targetEl.style.borderRadius = targetEl.style.borderRadius || "12px";
+
+          const w = Math.max(280, targetEl.clientWidth || 640);
+          const h = Math.max(height, targetEl.clientHeight || height);
+
+          const scene = new THREE.Scene();
+          scene.background = new THREE.Color(o.background !== undefined ? o.background : 0x030c1a);
+          if (o.fog !== false) {
+            scene.fog = new THREE.FogExp2(o.fogColor !== undefined ? o.fogColor : 0x030c1a, o.fogDensity !== undefined ? o.fogDensity : 0.024);
+          }
+
+          const camera = new THREE.PerspectiveCamera(o.fov || 46, w / h, 0.1, 220);
+          const camPos = o.cameraPos || [7.2, 5.0, 8.2];
+          camera.position.set(camPos[0], camPos[1], camPos[2]);
+
+          const rendererOpts = {
+            antialias: true,
+            powerPreference: "high-performance",
+            alpha: false
+          };
+          if (existingCanvas) rendererOpts.canvas = existingCanvas;
+          let renderer;
+          try {
+            renderer = new THREE.WebGLRenderer(rendererOpts);
+          } catch (err) {
+            try {
+              renderer = new THREE.WebGLRenderer(existingCanvas ? { canvas: existingCanvas, antialias: false } : { antialias: false });
+            } catch (err2) {
+              const fallbackMsg = document.createElement("div");
+              fallbackMsg.style.cssText = "display:flex;align-items:center;justify-content:center;height:" + height + "px;color:#ffb3c1;background:#001026;border:1px solid #ff4d6d;border-radius:10px;padding:16px;text-align:center;font-size:13px;";
+              fallbackMsg.textContent = "WebGL 3D context unavailable in this browser. Enable hardware acceleration or try Chrome/Edge.";
+              targetEl.innerHTML = "";
+              targetEl.appendChild(fallbackMsg);
+              return null;
+            }
+          }
+          renderer.domElement.addEventListener("webglcontextlost", function (ev) {
+            ev.preventDefault();
+          }, false);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          renderer.setSize(w, h, false);
+          renderer.domElement.style.width = "100%";
+          renderer.domElement.style.height = height + "px";
+          renderer.domElement.style.display = "block";
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          if (THREE.ACESFilmicToneMapping !== undefined) {
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = o.exposure !== undefined ? o.exposure : 0.96;
+          }
+          if (THREE.sRGBEncoding !== undefined) {
+            renderer.outputEncoding = THREE.sRGBEncoding;
+          }
+          if (!existingCanvas) {
+            targetEl.innerHTML = "";
+            targetEl.appendChild(renderer.domElement);
+          }
+          const orbitHint = document.createElement("div");
+          orbitHint.textContent = "Drag to orbit · Scroll to zoom";
+          orbitHint.style.cssText = "position:absolute;bottom:8px;right:10px;pointer-events:none;font-size:10.5px;font-family:ui-monospace,monospace;color:rgba(186,230,253,0.78);background:rgba(0,12,28,0.68);border:1px solid rgba(77,171,255,0.28);padding:2px 8px;border-radius:999px;";
+          targetEl.appendChild(orbitHint);
+
+          // Rich High-Contrast 3-Point Studio Lighting Rig (prevents washed-out pastel colors)
+          const hemi = new THREE.HemisphereLight(0x88c0ff, 0x050b16, 0.44);
+          hemi.position.set(0, 18, 0);
+          scene.add(hemi);
+
+          const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.18);
+          keyLight.position.set(7, 13, 8);
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 2048;
+          keyLight.shadow.mapSize.height = 2048;
+          keyLight.shadow.camera.near = 1;
+          keyLight.shadow.camera.far = 45;
+          const d = 12;
+          keyLight.shadow.camera.left = -d;
+          keyLight.shadow.camera.right = d;
+          keyLight.shadow.camera.top = d;
+          keyLight.shadow.camera.bottom = -d;
+          keyLight.shadow.bias = -0.0005;
+          scene.add(keyLight);
+
+          const rimLight = new THREE.DirectionalLight(0x3b82f6, 0.72);
+          rimLight.position.set(-10, 6, -9);
+          scene.add(rimLight);
+
+          const accentLight = new THREE.PointLight(0xff4d6d, 0.35, 24, 2);
+          accentLight.position.set(-4, 4, 6);
+          scene.add(accentLight);
+
+          // Dark Obsidian Studio Floor + Subtle Crisp Grid
+          let floor = null;
+          let grid = null;
+          if (o.floor !== false) {
+            const floorGeo = new THREE.PlaneGeometry(72, 72);
+            const floorMat = new THREE.MeshStandardMaterial({
+              color: 0x040d1a,
+              metalness: 0.22,
+              roughness: 0.80
+            });
+            floor = new THREE.Mesh(floorGeo, floorMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.y = 0;
+            floor.receiveShadow = true;
+            floor.userData.jantraEnv = true;
+            scene.add(floor);
+
+            grid = new THREE.GridHelper(26, 26, 0x2f6fb8, 0x0c213b);
+            grid.position.y = 0.008;
+            grid.userData.jantraEnv = true;
+            if (Array.isArray(grid.material)) {
+              grid.material.forEach(function (m) { m.transparent = true; m.opacity = 0.38; });
+            } else if (grid.material) {
+              grid.material.transparent = true;
+              grid.material.opacity = 0.38;
+            }
+            scene.add(grid);
+          }
+
+          // Smooth Damped OrbitControls
+          let controls = null;
+          const tgt = o.target || [0, 1.1, 0];
+          if (THREE.OrbitControls) {
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.07;
+            controls.maxPolarAngle = Math.PI * 0.495;
+            controls.minDistance = 2.0;
+            controls.maxDistance = 42;
+            controls.target.set(tgt[0], tgt[1], tgt[2]);
+            controls.update();
+          } else {
+            camera.lookAt(tgt[0], tgt[1], tgt[2]);
+          }
+
+          function handleResize() {
+            const nw = Math.max(240, targetEl.clientWidth || w);
+            const nh = Math.max(height, Number(o.height || height));
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh, false);
+          }
+          let ro = null;
+          if (typeof ResizeObserver !== "undefined") {
+            ro = new ResizeObserver(handleResize);
+            ro.observe(targetEl);
+          } else {
+            window.addEventListener("resize", handleResize);
+          }
+
+          function focusCamera(pos, lookTarget, duration) {
+            const dur = duration !== undefined ? duration : 0.9;
+            if (window.gsap) {
+              gsap.to(camera.position, {
+                x: pos[0], y: pos[1], z: pos[2],
+                duration: dur, ease: "power3.inOut"
+              });
+              if (controls && lookTarget) {
+                gsap.to(controls.target, {
+                  x: lookTarget[0], y: lookTarget[1], z: lookTarget[2],
+                  duration: dur, ease: "power3.inOut",
+                  onUpdate: function () { controls.update(); }
+                });
+              }
+            } else {
+              camera.position.set(pos[0], pos[1], pos[2]);
+              if (controls && lookTarget) {
+                controls.target.set(lookTarget[0], lookTarget[1], lookTarget[2]);
+                controls.update();
+              }
+            }
+          }
+
+          function createVectorArrow(origin, dir, length, color) {
+            const vDir = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+            const vOrig = new THREE.Vector3(origin[0], origin[1], origin[2]);
+            return new THREE.ArrowHelper(vDir, vOrig, length || 1.5, color !== undefined ? color : 0x10b981, 0.28, 0.16);
+          }
+
+          function addLabel(text, pos, color, optsL) {
+            const ol = optsL || {};
+            const c = document.createElement("canvas");
+            const cx = c.getContext("2d");
+            const label = String(text || "");
+            const fontSize = ol.fontSize || 28;
+            cx.font = "700 " + fontSize + "px system-ui, -apple-system, sans-serif";
+            const tw = Math.ceil(cx.measureText(label).width);
+            c.width = Math.max(120, tw + 44);
+            c.height = fontSize + 28;
+            cx.font = "700 " + fontSize + "px system-ui, -apple-system, sans-serif";
+            cx.fillStyle = "rgba(0, 16, 38, 0.84)";
+            cx.beginPath();
+            if (cx.roundRect) cx.roundRect(2, 2, c.width - 4, c.height - 4, 14);
+            else cx.rect(2, 2, c.width - 4, c.height - 4);
+            cx.fill();
+            cx.strokeStyle = color || "#4dabff";
+            cx.lineWidth = 3;
+            cx.stroke();
+            cx.fillStyle = color || "#ffffff";
+            cx.textAlign = "center";
+            cx.textBaseline = "middle";
+            cx.fillText(label, c.width * 0.5, c.height * 0.52);
+
+            const tex = new THREE.CanvasTexture(c);
+            const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+            const sprite = new THREE.Sprite(mat);
+            const scaleFactor = ol.scale || 0.011;
+            sprite.scale.set(c.width * scaleFactor, c.height * scaleFactor, 1);
+            if (pos) sprite.position.set(pos[0], pos[1], pos[2]);
+            sprite.renderOrder = 20;
+            scene.add(sprite);
+            sprite.updateLabel = function (newText, newColor) {
+              const nt = String(newText || "");
+              cx.clearRect(0, 0, c.width, c.height);
+              cx.fillStyle = "rgba(0, 16, 38, 0.84)";
+              cx.beginPath();
+              if (cx.roundRect) cx.roundRect(2, 2, c.width - 4, c.height - 4, 14);
+              else cx.rect(2, 2, c.width - 4, c.height - 4);
+              cx.fill();
+              cx.strokeStyle = newColor || color || "#4dabff";
+              cx.lineWidth = 3;
+              cx.stroke();
+              cx.fillStyle = newColor || color || "#ffffff";
+              cx.textAlign = "center";
+              cx.textBaseline = "middle";
+              cx.fillText(nt, c.width * 0.5, c.height * 0.52);
+              tex.needsUpdate = true;
+            };
+            return sprite;
+          }
+
+          let rafId = 0;
+          let running = true;
+          let lastTs = performance.now();
+          let elapsed = 0;
+          let userTick = null;
+
+          function renderFrame() {
+            if (controls) controls.update();
+            renderer.render(scene, camera);
+          }
+
+          function loop(ts) {
+            if (!running) return;
+            rafId = requestAnimationFrame(loop);
+            if (document.hidden) return;
+            const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+            lastTs = ts;
+            elapsed += dt;
+            if (typeof userTick === "function") {
+              try { userTick(dt, elapsed); } catch (err) { console.error(err); }
+            }
+            renderFrame();
+          }
+
+          let floorSeated = false;
+          function autoSeatFloor() {
+            if (floorSeated || !floor) return;
+            floorSeated = true;
+            try {
+              const box = new THREE.Box3();
+              let found = false;
+              scene.updateMatrixWorld(true);
+              scene.children.forEach(function (obj) {
+                if (obj.userData && obj.userData.jantraEnv) return;
+                if (obj.isLight || obj.isCamera || obj.isSprite) return;
+                const ob = new THREE.Box3().setFromObject(obj);
+                if (!ob.isEmpty() && isFinite(ob.min.y)) {
+                  box.union(ob);
+                  found = true;
+                }
+              });
+              if (found && box.min.y < -0.02) {
+                const targetY = Math.max(-8, box.min.y - 0.04);
+                floor.position.y = targetY;
+                if (grid) grid.position.y = targetY + 0.008;
+              }
+            } catch (_) {}
+          }
+
+          // AUTO-START immediately so 3D scenes ALWAYS render even if generated code forgets studio.start()!
+          setTimeout(function () { autoSeatFloor(); renderFrame(); }, 0);
+          rafId = requestAnimationFrame(loop);
+
+          function start(onTick) {
+            if (typeof onTick === "function") userTick = onTick;
+            if (!running) {
+              running = true;
+              lastTs = performance.now();
+              rafId = requestAnimationFrame(loop);
+            }
+          }
+
+          function dispose() {
+            running = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            if (ro) ro.disconnect();
+            if (controls) controls.dispose();
+            renderer.dispose();
+          }
+
+          const studioObj = {
+            scene: scene, camera: camera, renderer: renderer, controls: controls,
+            floor: floor, keyLight: keyLight, rimLight: rimLight, accentLight: accentLight,
+            start: start, render: renderFrame, focusCamera: focusCamera, createVectorArrow: createVectorArrow,
+            addLabel: addLabel, resize: handleResize, dispose: dispose
+          };
+          window.__jantraLastStudio = studioObj;
+          return studioObj;
+        }
+
+        function createLiveChart(canvas, config) {
+          const el = typeof canvas === "string" ? document.querySelector(canvas) : canvas;
+          if (!el || !window.Chart) return null;
+          // Ensure bare <canvas> sits inside a fixed-height relative box so Chart.js never collapses to 0px or stretches infinitely!
+          if (el.parentElement && (!el.parentElement.style.height || el.parentElement.id === "simulation-workspace")) {
+            const chartWrap = document.createElement("div");
+            chartWrap.style.cssText = "position:relative;width:100%;height:220px;margin-top:12px;padding:10px;border-radius:12px;border:1px solid rgba(77,171,255,0.22);background:#001026;";
+            el.parentElement.insertBefore(chartWrap, el);
+            chartWrap.appendChild(el);
+          }
+          const cfg = config || {};
+          const opts = Object.assign({ responsive: true, maintainAspectRatio: false }, cfg.options || {});
+          if (!opts.plugins) opts.plugins = {};
+          if (!opts.plugins.legend) {
+            opts.plugins.legend = { labels: { color: "#cbd5e1", font: { size: 11 } } };
+          }
+          if (!opts.scales && cfg.type !== "doughnut" && cfg.type !== "pie" && cfg.type !== "radar") {
+            opts.scales = {
+              x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(77,171,255,0.12)" } },
+              y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(77,171,255,0.12)" } }
+            };
+          }
+          return new Chart(el, Object.assign({}, cfg, { options: opts }));
+        }
+
+        function animateEntrance(selector, opts) {
+          if (!window.gsap) return null;
+          const o = opts || {};
+          const els = document.querySelectorAll(selector || ".card, .ctrl, .stat-card, figure");
+          if (!els.length) return null;
+          return gsap.from(els, {
+            y: o.y !== undefined ? o.y : 14,
+            opacity: 0,
+            duration: o.duration || 0.55,
+            stagger: o.stagger || 0.06,
+            ease: o.ease || "power3.out",
+            clearProps: "transform"
+          });
+        }
+
+        function tweenValue(targetObj, prop, toValue, duration, onUpdate) {
+          if (!window.gsap) {
+            targetObj[prop] = toValue;
+            if (onUpdate) onUpdate();
+            return null;
+          }
+          const vars = { duration: duration || 0.45, ease: "power2.out" };
+          vars[prop] = toValue;
+          if (onUpdate) vars.onUpdate = onUpdate;
+          return gsap.to(targetObj, vars);
+        }
+
+        function getScene() {
+          if (window.__jantraLastStudio) return window.__jantraLastStudio.scene;
+          const fallback = document.getElementById("three-container") || document.getElementById("simulation-workspace") || document.body;
+          const s = createThreeStudio(fallback, { height: 320 });
+          return s ? s.scene : null;
+        }
+
+        window.JantraKit = {
+          createThreeStudio: createThreeStudio,
+          createLiveChart: createLiveChart,
+          animateEntrance: animateEntrance,
+          tweenValue: tweenValue,
+          getScene: getScene
+        };
+      })();
+    `;
+
     return `<!doctype html>
 <html>
 <head>
@@ -857,7 +1552,12 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 16px; background: #00050d; color: #ffffff; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
-    canvas { max-width: 100%; border-radius: 10px; touch-action: none; }
+    canvas { max-width: 100%; width: 100%; display: block; border-radius: 10px; touch-action: none; box-shadow: 0 10px 28px -12px rgba(0,0,0,0.7); }
+    img { max-width: 100%; height: auto; display: block; border-radius: 10px; object-fit: contain; cursor: zoom-in; background: rgba(0,16,38,0.5); box-shadow: 0 8px 24px -10px rgba(0,0,0,0.65); transition: transform 160ms ease, opacity 180ms ease; }
+    img:hover { transform: scale(1.01); }
+    svg { max-width: 100%; height: auto; display: block; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; cursor: zoom-in; }
+    figure { margin: 12px 0; padding: 12px; border-radius: 12px; border: 1px solid rgba(77,171,255,0.28); background: #001026; }
+    figcaption { margin-top: 8px; font-size: 12px; color: #94a3b8; text-align: center; }
     input[type="range"] { accent-color: #4dabff; cursor: pointer; }
     button { cursor: pointer; }
     ${generatedApp.css || ""}
@@ -865,9 +1565,15 @@
 </head>
 <body>
   ${generatedApp.html || '<div id="simulation-workspace"></div>'}
+  <script src="${vendorBase}/three.min.js"></script>
+  <script src="${vendorBase}/OrbitControls.js"></script>
+  <script src="${vendorBase}/chart.umd.min.js"></script>
+  <script src="${vendorBase}/gsap.min.js"></script>
+  <script>${jantraKitBridge}</script>
   <script>${jantra3DBridge}</script>
   <script>${runtimeBridge}</script>
   <script>${generatedApp.javascript || ""}</script>
+  <script>${jantraVisualEnhancer}</script>
 </body>
 </html>`;
   }
@@ -1108,6 +1814,7 @@
                   session_id: sessionId,
                   topic: topicLabel || (d.topic_analysis && d.topic_analysis.topic_name) || "",
                   app_version: d.app_version || 1,
+                  sandbox_csp: d.sandbox_csp || "",
                   generated_app: d.generated_app,
                   topic_analysis: d.topic_analysis || {},
                   simulation_state: d.generated_app.initial_state || {},
@@ -1404,12 +2111,14 @@
       iframe = document.createElement("iframe");
       iframe.id = "jantra-sandbox-iframe";
       iframe.setAttribute("sandbox", "allow-scripts");
+      iframe.setAttribute("referrerpolicy", "no-referrer");
+      iframe.setAttribute("allow", "fullscreen");
       iframe.style.cssText = "width:100%;min-height:540px;border:0;background:#00050d;flex:1;";
       frameContainer.appendChild(iframe);
     }
 
     function renderIntoIframe(appObj) {
-      iframe.srcdoc = buildSandboxSrcdoc(sessionId, appObj);
+      iframe.srcdoc = buildSandboxSrcdoc(sessionId, appObj, sessionData.sandbox_csp);
     }
     renderIntoIframe(app);
 
